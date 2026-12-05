@@ -2031,7 +2031,7 @@ async function compter(t,id){
     fetch('/api/c',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t,id}),keepalive:true}).catch(()=>{});
   }catch(e){}
 }
-const VERIF={ref:null,tente:false,res:null,msg:'',busy:false,ouvert:false};
+const VERIF={ref:null,tente:false,res:null,msg:'',busy:false,ouvert:false,lance:false};
 const IGNORE_VERIF=p=>{const s=p.split('/');return s.length<3||s.some(x=>/^[_.]/.test(x))||/^(chapitre\.json|consignes_extraction\.md|brouillon\.md)$/i.test(s[s.length-1])};
 async function empreintesLocales(prog){
   const cache=(await kvGet('hcache'))||{};
@@ -2295,10 +2295,9 @@ async function paneManifeste(host){
   const ref=VERIF.ref;
   let h=intro;
   h+=ref?`<div class="prev">Référence du site : ${fmtD(ref.date)} · ${Object.keys(ref.fichiers).length} fichiers.</div>`
-        :`<div class="sit" style="background:#fff6e2;border-left:4px solid #FCA70F;padding:8px 12px;border-radius:4px">Aucune référence n'est disponible pour l'instant. Vous pouvez en charger une si on vous en a transmis une.</div>`;
+        :`<div class="sit" style="background:#fff6e2;border-left:4px solid #FCA70F;padding:8px 12px;border-radius:4px">Aucune référence n'est disponible pour l'instant.</div>`;
   h+=`<div class="bar" style="margin:10px 0;align-items:center">`
     +`<button class="btn pri" id="vGo"${ref?'':' disabled'} title="Calcule l'empreinte des fichiers de votre dossier source et la compare à la référence.">Vérifier mes cours</button>`
-    +`<button class="btn" id="vImp" title="Charge un fichier de référence reçu par un autre moyen.">Charger un fichier de référence…</button><input type="file" id="vFile" accept=".json" hidden>`
     +`<span id="vProg" style="font-size:13px;color:#5d747a">${esc(VERIF.msg)}</span></div>`;
   const r=VERIF.res;let hd='',hr='';
   if(r){
@@ -2349,8 +2348,7 @@ async function paneManifeste(host){
     catch(e){VERIF.msg='Échec : '+e.message}
     VERIF.busy=false;paneManifeste(host);
   };
-  const imp=$('#vImp');if(imp){imp.onclick=()=>$('#vFile').click();
-    $('#vFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!x.fichiers)throw 0;VERIF.ref=x;VERIF.res=null;VERIF.msg='';paneManifeste(host)}catch(err){alert('Ce fichier n\'est pas une référence ADC Lab.')}}}
+  if(VERIF.lance&&go&&!go.disabled){VERIF.lance=false;go.click()}
 }
 
 
@@ -3271,7 +3269,7 @@ function secEd(h){
    <div style="margin:10px 0"><button class="btn pri" id="eRef" title="Pour la personne qui gère la référence : produit un fichier source compressé (une copie propre de votre dossier source), à partager en privé entre utilisateurs.">1. Créer un fichier source « de référence »</button><div class="prev" style="margin-top:3px">Un seul fichier compressé qui contient tout votre dossier source, sauf <code>_archives</code>, <code>_Données personnelles</code> et <code>_manifestes</code>.</div></div>
    <div style="margin:10px 0"><button class="btn" id="eHors" title="Pour envoyer vos ajouts à la personne qui gère la référence : ne contient que ce que la référence du site ne connaît pas.">2. Créer un fichier source « hors référence »</button><div class="prev" style="margin-top:3px">Un seul fichier compressé, avec seulement les fichiers absents de la référence du site : à envoyer à celui qui la complète.</div></div>
    <div class="card" style="margin-top:14px">    <h3>Outil de fusion : comparer, puis fusionner</h3>
-    ${MAJ?'<div class="sit" style="background:#fff6e2;border-left:4px solid #FCA70F;padding:8px 12px;border-radius:4px;margin-bottom:10px"><b>Une mise à jour est peut-être disponible :</b> la référence du site a changé depuis votre dernière vérification.</div>':''}
+    ${MAJ?'<div class="sit" style="background:#fff6e2;border-left:4px solid #FCA70F;padding:8px 12px;border-radius:4px;margin-bottom:10px"><b>Une mise à jour est peut-être disponible :</b> la référence du site a changé depuis votre dernière vérification. <button class="btn pri" id="eMajV" style="margin-left:8px">Vérifier</button></div>':''}
     <p>La fusion se fait en <b>deux étapes</b> :</p>
     <ol><li><b>Comparer.</b> Vous choisissez un autre <b>dossier source</b> ou <b>fichier source</b> (celui d'un camarade, une nouvelle version, un fichier « hors référence »…). ADC Lab le compare au vôtre <u>sans rien modifier</u> et dresse la liste : fichiers nouveaux, versions plus récentes, et <b>conflits</b> quand le même passage d'un cours corrigé a été modifié des deux côtés.</li>
     <li><b>Fusionner.</b> Vous cochez ce que vous voulez garder, vous résolvez les conflits un par un, puis vous confirmez. Seulement alors ADC Lab écrit dans votre dossier ; chaque fichier remplacé est d'abord archivé dans <code>_archives</code>.</li></ol>
@@ -3283,6 +3281,7 @@ function secEd(h){
    </div>
    <h3 style="margin-top:18px">Contrôle de cohérence</h3><p>Repère, dans votre dossier source, les exercices dont un fichier manque, les fichiers de questions orphelins et les fiches incomplètes.</p>
    <div class="bar"><button class="btn pri" id="eCtl"${SUBJECTS.length?'':' disabled'}>Lancer le contrôle</button></div><div id="eRes"></div>`;
+  const mv=$('#eMajV');if(mv)mv.onclick=()=>{VERIF.lance=true;showParametres('src')};
   $('#eRef').onclick=creerDossierReference;$('#eHors').onclick=creerDossierHorsRef;
   $('#eCtl').onclick=()=>{const L=controleCoherence();$('#eRes').innerHTML=L.length?`<p><b>${L.length} point(s) à examiner :</b></p><ul>${L.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`:'<p>✓ Aucun problème repéré.</p>'};
   const o2=$('#edOut2');if(o2)o2.onclick=()=>{edSortir();showParametres('ed')};
