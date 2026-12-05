@@ -427,5 +427,10 @@ async function traite(req, env) {
 }
 
 export default {
-  async fetch(req, env) { return securise(await traite(req, env)); }
+  async fetch(req, env) {
+    // Ancienne adresse (workers.dev) : redirection permanente vers le site officiel.
+    const u = new URL(req.url);
+    if (u.hostname.endsWith('.workers.dev')) return Response.redirect('https://adc-lab.app' + u.pathname + u.search, 308);
+    return securise(await traite(req, env));
+  }
 };
