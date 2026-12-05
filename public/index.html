@@ -1609,7 +1609,8 @@ async function mobileImporter(f){
     if(!root)throw new Error('Lecture impossible.');
     await load(root,false);
     jlog('fichier source choisi : '+f.name+' ('+(VFS.info.nb||'?')+' fichiers)');
-    pg.fin('<p>✓ Fichier lié : <b>'+esc(f.name)+'</b> ('+(VFS.info.nb||0)+' fichiers). Vos cours sont maintenant disponibles, en lecture seule.</p><p class="prev">Le fichier source téléchargé peut être supprimé pour libérer de la place : une copie est conservée dans le navigateur.</p>'+RAPPEL_APP);
+    const verif=await verifAuto(pg);
+    pg.fin('<p>✓ Fichier lié : <b>'+esc(f.name)+'</b> ('+(VFS.info.nb||0)+' fichiers). Vos cours sont maintenant disponibles, en lecture seule.</p>'+verif+'<p class="prev">Le fichier source téléchargé peut être supprimé pour libérer de la place : une copie est conservée dans le navigateur.</p>'+RAPPEL_APP);
   }catch(e){pg.fin('<p style="color:var(--r)"><b>Impossible de lier ce fichier.</b><br>'+esc(e.message)+'</p>')}
 }
 async function mobileSupprimer(){
@@ -1711,7 +1712,8 @@ async function installerZip(f,parent){
     pg.set('Ouverture du dossier…',0.97);
     await load(h,true);
     jlog('Dossier source installé depuis '+f.name+' ('+n+' fichiers) dans « '+parent.name+' »');
-    pg.fin('<p>✓ <b>Installation terminée</b> : '+n+' fichiers copiés dans « '+esc(parent.name)+' › Sources ». Vos cours sont disponibles et l\'enregistrement est actif.</p><p class="prev">Le fichier source peut être conservé comme sauvegarde, ou supprimé.</p>'+RAPPEL_APP);
+    const verif=await verifAuto(pg);
+    pg.fin('<p>✓ <b>Installation terminée</b> : '+n+' fichiers copiés dans « '+esc(parent.name)+' › Sources ». Vos cours sont disponibles et l\'enregistrement est actif.</p>'+verif+'<p class="prev">Le fichier source peut être conservé comme sauvegarde, ou supprimé.</p>'+RAPPEL_APP);
   }catch(e){diagLog('dossier','installation du fichier source : '+diagErr(e));pg.fin('<p style="color:var(--r)"><b>Installation impossible.</b><br>'+esc(e.message)+'</p>')}
 }
 function mobileSync(auto){
@@ -2589,6 +2591,7 @@ function tutoComp(depuis,force){
 /* ---------- À propos ---------- */
 const VERSIONS=[
  {v:'1.0.0-dev',date:'04/12/2026',nom:'Préparation de la 1.0',items:[
+  'Installation ou choix du fichier source : la vérification des cours se lance automatiquement à la fin et son résultat s\'affiche ; plus de demande de vérification manuelle ensuite.',
   'Éditeur : « Créer un fichier source de référence » et « Créer un fichier source hors référence » produisent chacun un seul fichier compressé (archive ZIP) à enregistrer ; l\'outil de comparaison (fusion) accepte un dossier source ou un fichier source.',
   'Cours : les boutons « Version corrigée » et « Original » sont toujours affichés ; celui d\'une version qui n\'existe pas pour le chapitre est grisé.',
   'Cours : l\'encart des masterclass en haut de la page est enroulé par défaut.',
@@ -3038,6 +3041,21 @@ async function majDispo(){
     badge();
   }catch(e){}
 }
+/* Après l'installation ou le choix d'un fichier source : vérifie les cours tout de suite et renvoie un court résumé (vide si la référence est indisponible). */
+async function verifAuto(pg){
+  if(!WEB||VERIF.busy)return '';
+  VERIF.busy=true;
+  try{
+    pg.set('Vérification de vos cours…',0.98);
+    if(!VERIF.ref)await chargerReference();
+    if(!VERIF.ref)return '';
+    const r=await comparerReference((i,n)=>pg.set('Vérification de vos cours : '+i+' / '+n+'…',0.98));
+    VERIF.res=r;VERIF.msg='✓ Vérification terminée.';
+    const c=k=>parCat(r,k).length,ecart=c('anc')+c('diff')+c('abs');
+    return '<p>✓ <b>Vérification automatique terminée</b> : '+c('ok')+' fichier(s) conforme(s)'+(ecart?', <b>'+ecart+' à examiner</b> (⚙ Paramètres › Mes cours › « Vérifier la version de mes cours »)':', rien à signaler')+'.</p>';
+  }catch(e){return ''}
+  finally{VERIF.busy=false}
+}
 async function comparerReference(p){const r=await comparerBase(p);try{await kvSet('refvu',new Date(VERIF.ref.date).getTime());MAJ=false;badge()}catch(e){}return r}
 async function load(r,rem){diagLog('dossier','lecture du dossier « '+r.name+' »');const x=await loadBase(r,rem);majDispo();diagLog('dossier','dossier lu : '+SUBJECTS.length+' matières');
   if(SET.reprise&&!REPRIS&&!CUR){REPRIS=true;try{const id=await kvGet('last');if(id&&findChap(id))openChapter(id)}catch(e){}}
@@ -3264,8 +3282,7 @@ function secEd(h){
     ${chk('cArch','Toujours mettre de côté (_archives) un fichier avant de le remplacer',SET.archiver,'Recommandé. Si vous décochez, une confirmation supplémentaire sera demandée lors d\'une fusion.')}
    </div>
    <h3 style="margin-top:18px">Contrôle de cohérence</h3><p>Repère, dans votre dossier source, les exercices dont un fichier manque, les fichiers de questions orphelins et les fiches incomplètes.</p>
-   <div class="bar"><button class="btn pri" id="eCtl"${SUBJECTS.length?'':' disabled'}>Lancer le contrôle</button></div><div id="eRes"></div>
-   <p class="prev">L'index (<code>index.js</code>) se recalcule toujours avec <code>Actualiser_index.bat</code>.</p>`;
+   <div class="bar"><button class="btn pri" id="eCtl"${SUBJECTS.length?'':' disabled'}>Lancer le contrôle</button></div><div id="eRes"></div>`;
   $('#eRef').onclick=creerDossierReference;$('#eHors').onclick=creerDossierHorsRef;
   $('#eCtl').onclick=()=>{const L=controleCoherence();$('#eRes').innerHTML=L.length?`<p><b>${L.length} point(s) à examiner :</b></p><ul>${L.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`:'<p>✓ Aucun problème repéré.</p>'};
   const o2=$('#edOut2');if(o2)o2.onclick=()=>{edSortir();showParametres('ed')};
