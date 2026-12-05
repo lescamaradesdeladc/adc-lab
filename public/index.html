@@ -2589,6 +2589,7 @@ function tutoComp(depuis,force){
 /* ---------- À propos ---------- */
 const VERSIONS=[
  {v:'1.0.0-dev',date:'04/12/2026',nom:'Préparation de la 1.0',items:[
+  'Éditeur : « Créer un fichier source de référence » et « Créer un fichier source hors référence » produisent chacun un seul fichier compressé (archive ZIP) à enregistrer ; l\'outil de comparaison (fusion) accepte un dossier source ou un fichier source.',
   'Cours : les boutons « Version corrigée » et « Original » sont toujours affichés ; celui d\'une version qui n\'existe pas pour le chapitre est grisé.',
   'Cours : l\'encart des masterclass en haut de la page est enroulé par défaut.',
   'Menu : bouton ‹ / › pour réduire ou rouvrir la barre latérale (ordinateur) ; le choix est gardé.',
@@ -3134,43 +3135,84 @@ async function nomLibre(parent,base){
   let nom=base;try{await parent.getDirectoryHandle(nom);nom=base+' - '+stampNow()}catch(e){}return nom;
 }
 const rapportListe=(l,max)=>l.length?'<details><summary>Voir la liste</summary><ul style="max-height:200px;overflow:auto">'+l.slice(0,max||400).map(p=>'<li>'+esc(p)+'</li>').join('')+(l.length>(max||400)?'<li>… et '+(l.length-(max||400))+' autres</li>':'')+'</ul></details>':'';
+const DEJA_COMPRESSE=/\.(pdf|png|jpe?g|gif|webp|zip|mp3|mp4|m4a|docx|xlsx|pptx|woff2?)$/i;
+const dosDT=ms=>{const d=new Date(ms||Date.now());return[(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF,((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF]};
+/* Écrit un fichier ZIP (compressé) directement dans « w » (FileSystemWritableFileStream) : un fichier à la fois, sans tout charger en mémoire. */
+async function zipEcrire(entrees,w,prog){
+  const enc=new TextEncoder(),central=[];let off=0,n=0;
+  for(const e of entrees){
+    const blob=e.data instanceof Blob?e.data:new Blob([e.data]),u8=new Uint8Array(await blob.arrayBuffer()),crc=crc32(u8),nom=enc.encode(e.nom),[dd,dt]=dosDT(e.t||blob.lastModified);
+    let m=0,data=blob;
+    if(u8.length>64&&!DEJA_COMPRESSE.test(e.nom)&&typeof CompressionStream!=='undefined'){
+      const c=await new Response(blob.stream().pipeThrough(new CompressionStream('deflate-raw'))).blob();
+      if(c.size<u8.length){m=8;data=c}
+    }
+    if(off+30+nom.length+data.size>0xFFFFFFF0)throw new Error('Le fichier source dépasse 4 Go : réduisez le contenu.');
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,m,true);lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);lh.setUint32(14,crc,true);lh.setUint32(18,data.size,true);lh.setUint32(22,u8.length,true);lh.setUint16(26,nom.length,true);
+    await w.write(lh.buffer);await w.write(nom);await w.write(data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,m,true);ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,crc,true);ch.setUint32(20,data.size,true);ch.setUint32(24,u8.length,true);ch.setUint16(28,nom.length,true);ch.setUint32(42,off,true);
+    central.push(ch.buffer,nom);off+=30+nom.length+data.size;
+    if(prog)prog(++n,entrees.length);
+  }
+  const cs=central.reduce((a,x)=>a+(x.byteLength!==undefined?x.byteLength:x.length),0);
+  for(const x of central)await w.write(x);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,entrees.length,true);end.setUint16(10,entrees.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  await w.write(end.buffer);
+}
+/* Prépare l'écriture : demande l'emplacement du fichier, puis écrit la liste de fichiers {p,h} (+ un _LISEZ-MOI.txt) */
+async function creerFichierSource(fh,liste,lisezMoi,prog){
+  const w=await fh.createWritable(),echecs=[],ent=[];
+  try{
+    for(const it of liste){try{const f=await it.h.getFile();ent.push({nom:it.p,data:f,t:f.lastModified,src:it})}catch(e){echecs.push(it.p+' : '+e.message)}}
+    ent.push({nom:'_LISEZ-MOI.txt',data:new Blob([lisezMoi(ent.length)],{type:'text/plain;charset=utf-8'})});
+    await zipEcrire(ent,w,prog);await w.close();
+  }catch(e){try{await w.abort()}catch(x){}throw e}
+  return{echecs,ok:ent.filter(x=>x.src).map(x=>x.src)};
+}
+const ZIP_TYPES=[{description:'Fichier source (archive compressée ZIP)',accept:{'application/zip':['.zip']}}];
+function demanderFichier(nom){
+  if(!window.showSaveFilePicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return Promise.resolve(null)}
+  return window.showSaveFilePicker({suggestedName:nom+' '+jour()+'.zip',id:'adc-share',startIn:'documents',types:ZIP_TYPES}).catch(e=>{if(e.name!=='AbortError')alert('Impossible : '+e.message);return null});
+}
+async function tailleDe(fh){try{const n=(await fh.getFile()).size;return n<1e6?Math.max(1,Math.round(n/1e3))+' Ko':fmtMo(n)}catch(e){return ''}}
 function creerDossierReference(){
   if(!ROOT||!privOK()){besoinSync();return}
-  if(!window.showDirectoryPicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
-  boite('Créer un dossier source de référence',`<p>ADC Lab va copier <b>tout le contenu</b> de votre dossier source « ${esc(ROOT.name)} » dans un nouveau dossier <code>Sources de référence</code>, à l'exception des dossiers <code>_archives</code>, <code>_Données personnelles - ne pas partager</code> et <code>_manifestes</code> (et de tout dossier commençant par « _ » ou « . »), et des fichiers <code>brouillon.md</code> et <code>consignes_extraction.md</code>. Votre dossier source n'est pas modifié.</p><p class="prev">Vous allez choisir l'emplacement où le créer.</p>`,
+  if(!window.showSaveFilePicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
+  boite('Créer un fichier source de référence',`<p>ADC Lab va copier <b>tout le contenu</b> de votre dossier source « ${esc(ROOT.name)} » dans <b>un seul fichier compressé</b> (une archive au format ZIP) : le <b>fichier source de référence</b>. Les dossiers <code>_archives</code>, <code>_Données personnelles - ne pas partager</code> et <code>_manifestes</code> (et tout dossier commençant par « _ » ou « . »), ainsi que les fichiers <code>brouillon.md</code> et <code>consignes_extraction.md</code>, n'y sont pas mis. Votre dossier source n'est pas modifié.</p><p class="prev">Vous allez choisir où enregistrer le fichier.</p>`,
    [{t:'Annuler'},{t:'Choisir l\'emplacement et créer',pri:true,fn:async()=>{
-     let parent;try{parent=await window.showDirectoryPicker({mode:'readwrite',id:'adc-share',startIn:'documents'})}catch(e){return e.name==='AbortError'?false:(alert('Impossible : '+e.message),false)}
-     setTimeout(()=>jobReference(parent),0)}}]);
+     const fh=await demanderFichier('Sources de référence');if(!fh)return false;
+     setTimeout(()=>jobReference(fh),0)}}]);
 }
-async function jobReference(parent){
-  const pg=progres('Création du dossier de référence');
+async function jobReference(fh){
+  const pg=progres('Création du fichier source de référence');
   try{
     pg.set('Lecture du dossier source…',0);const liste=[];await listeCopie(ROOT,'',liste);
     for(let i=liste.length-1;i>=0;i--)if(/^(brouillon\.md|consignes_extraction\.md)$/i.test(liste[i].p.split('/').pop()))liste.splice(i,1);
-    const nom=await nomLibre(parent,'Sources de référence'),dest=await parent.getDirectoryHandle(nom,{create:true});
-    const ech=await copierVersDossier(liste,dest,(i,n)=>pg.set('Copie : '+i+' / '+n+' fichiers',i/n));
-    await writeFile(dest,'LISEZ-MOI.txt','DOSSIER SOURCES DE RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nContient '+(liste.length-ech.length)+' fichiers. Ne contient ni _archives, ni données personnelles, ni _manifestes, ni brouillon.md, ni consignes_extraction.md.\r\n');
-    jlog('Dossier de référence créé : « '+nom+' » ('+(liste.length-ech.length)+' fichiers)');
-    pg.fin(`<p>✓ Dossier « ${esc(nom)} » créé dans « ${esc(parent.name)} » : ${liste.length-ech.length} fichier(s) copié(s).</p>${ech.length?'<p style="color:var(--r)"><b>'+ech.length+' échec(s) :</b></p>'+rapportListe(ech):''}`);
-  }catch(e){pg.fin('<p style="color:var(--r)">Échec : '+esc(e.message)+'</p>')}
+    const r=await creerFichierSource(fh,liste,n=>'FICHIER SOURCE DE RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nContient '+n+' fichiers. Ne contient ni _archives, ni données personnelles, ni _manifestes, ni brouillon.md, ni consignes_extraction.md.\r\n',(i,n)=>pg.set('Compression : '+i+' / '+n+' fichiers',i/n));
+    jlog('Fichier source de référence créé : « '+fh.name+' » ('+r.ok.length+' fichiers)');
+    pg.fin(`<p>✓ Fichier « ${esc(fh.name)} » créé (${await tailleDe(fh)}) : ${r.ok.length} fichier(s) dedans.</p><p class="prev">À partager en privé. Pour l'utiliser : « Installer depuis le fichier source » (premier lancement) ou « Comparer avec un autre dossier ou fichier source ».</p>${r.echecs.length?'<p style="color:var(--r)"><b>'+r.echecs.length+' échec(s) :</b></p>'+rapportListe(r.echecs):''}`);
+  }catch(e){diagLog('dossier','création du fichier de référence : '+diagErr(e));pg.fin('<p style="color:var(--r)">Échec : '+esc(e.message)+'</p>')}
 }
 function creerDossierHorsRef(){
   if(!ROOT||!privOK()){besoinSync();return}
-  if(!window.showDirectoryPicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
-  boite('Créer un dossier « hors référence »',`<p>ADC Lab compare votre dossier source « ${esc(ROOT.name)} » à la <b>référence du site</b> et copie, dans un nouveau dossier <code>Sources hors référence</code>, <b>uniquement les fichiers que la référence ne connaît pas</b> (même rangement, mêmes noms). Vous pouvez ensuite envoyer ce dossier à la personne qui gère le dossier de référence, pour qu'elle le complète. Votre dossier source n'est pas modifié.</p>
+  if(!window.showSaveFilePicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
+  boite('Créer un fichier source « hors référence »',`<p>ADC Lab compare votre dossier source « ${esc(ROOT.name)} » à la <b>référence du site</b> et range, dans <b>un seul fichier compressé</b> (archive au format ZIP), <b>uniquement les fichiers que la référence ne connaît pas</b> (même rangement, mêmes noms). Vous pouvez ensuite envoyer ce fichier à la personne qui gère la référence, pour qu'elle le complète. Votre dossier source n'est pas modifié.</p>
    <label class="chk" style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="hrMod" checked style="width:auto;margin-top:3px"><span>Inclure aussi les fichiers <b>modifiés</b> (même nom que dans la référence, contenu différent)<br><small style="color:#5d747a;font-weight:400">Recommandé : utile si vous avez corrigé un cours ; les versions simplement obsolètes ne sont jamais incluses.</small></span></label>
-   <p class="prev">La fiche <code>chapitre.json</code> de chaque chapitre concerné est jointe (l'outil de fusion s'en sert pour compléter la fiche de la référence) ; <code>brouillon.md</code> et <code>consignes_extraction.md</code> ne sont pas envoyés. Vous allez choisir l'emplacement où créer le dossier.</p>`,
+   <p class="prev">La fiche <code>chapitre.json</code> de chaque chapitre concerné est jointe (l'outil de comparaison s'en sert pour compléter la fiche de la référence) ; <code>brouillon.md</code> et <code>consignes_extraction.md</code> ne sont pas envoyés. Vous allez choisir où enregistrer le fichier.</p>`,
    [{t:'Annuler'},{t:'Choisir l\'emplacement et créer',pri:true,fn:async d=>{
      const mod=d.querySelector('#hrMod').checked;
-     let parent;try{parent=await window.showDirectoryPicker({mode:'readwrite',id:'adc-share',startIn:'documents'})}catch(e){return e.name==='AbortError'?false:(alert('Impossible : '+e.message),false)}
-     setTimeout(()=>jobHorsRef(parent,mod),0)}}]);
+     const fh=await demanderFichier('Sources hors référence');if(!fh)return false;
+     setTimeout(()=>jobHorsRef(fh,mod),0)}}]);
 }
-async function jobHorsRef(parent,mod){
-  const pg=progres('Création du dossier hors référence');
+async function jobHorsRef(fh,mod){
+  const pg=progres('Création du fichier source hors référence');
   try{
     pg.set('Chargement de la référence du site…',0);
     if(!VERIF.tente)await chargerReference();
-    if(!VERIF.ref){pg.fin('<p style="color:var(--r)">La référence du site est introuvable (connexion nécessaire, ou importez-la dans « Outil de vérification »). Rien n\'a été créé.</p>');return}
+    if(!VERIF.ref){try{await fh.remove()}catch(e){}pg.fin('<p style="color:var(--r)">La référence du site est introuvable (connexion nécessaire, ou importez-la dans « Outil de vérification »). Rien n\'a été créé.</p>');return}
     const ref=VERIF.ref.fichiers;
     pg.set('Lecture du dossier source…',0);const tous=[];await listeCopie(ROOT,'',tous);
     const FICHE=/^(chapitre\.json|consignes_extraction\.md|brouillon\.md)$/i;
@@ -3184,14 +3226,11 @@ async function jobHorsRef(parent,mod){
       const chaps=new Set(cand.map(it=>it.p.split('/').slice(0,-1).join('/')));
       for(const it of tous)if(/^chapitre\.json$/i.test(it.p.split('/').pop())&&chaps.has(it.p.split('/').slice(0,-1).join('/')))cand.push(it);
     }
-    if(!cand.length){pg.fin('<p>✓ Rien à envoyer : tous vos fichiers sont déjà connus de la référence'+(mod?' et aucun n\'est modifié':'')+'. Aucun dossier créé.</p>');return}
-    const nom=await nomLibre(parent,'Sources hors référence'),dest=await parent.getDirectoryHandle(nom,{create:true});
-    const ech=await copierVersDossier(cand,dest,(i,n)=>pg.set('Copie : '+i+' / '+n+' fichiers',i/n));
-    const ok=cand.filter(it=>!ech.some(e=>e.startsWith(it.p+' : ')));
-    await writeFile(dest,'LISEZ-MOI.txt','SOURCES HORS RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nRéférence du site utilisée : '+fmtD(VERIF.ref.date)+'.\r\nContient '+ok.length+' fichier(s) inconnu(s) de la référence'+(nMod?' (dont '+nMod+' modifié(s))':'')+' :\r\n\r\n'+ok.map(it=>it.p).join('\r\n')+'\r\n');
-    jlog('Dossier hors référence créé : « '+nom+' » ('+ok.length+' fichiers)');
-    pg.fin(`<p>✓ Dossier « ${esc(nom)} » créé dans « ${esc(parent.name)} » : ${ok.length} fichier(s)${nMod?' (dont '+nMod+' modifié(s))':''}.</p><p class="prev">Vous pouvez l'envoyer à la personne qui gère le dossier de référence.</p>${rapportListe(ok.map(it=>it.p))}${ech.length?'<p style="color:var(--r)"><b>'+ech.length+' échec(s) :</b></p>'+rapportListe(ech):''}`);
-  }catch(e){pg.fin('<p style="color:var(--r)">Échec : '+esc(e.message)+'</p>')}
+    if(!cand.length){try{await fh.remove()}catch(e){}pg.fin('<p>✓ Rien à envoyer : tous vos fichiers sont déjà connus de la référence'+(mod?' et aucun n\'est modifié':'')+'. Aucun fichier créé.</p>');return}
+    const r=await creerFichierSource(fh,cand,n=>'FICHIER SOURCE HORS RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nRéférence du site utilisée : '+fmtD(VERIF.ref.date)+'.\r\nContient '+(n)+' fichier(s) inconnu(s) de la référence'+(nMod?' (dont '+nMod+' modifié(s))':'')+' :\r\n\r\n'+cand.map(it=>it.p).join('\r\n')+'\r\n',(i,n)=>pg.set('Compression : '+i+' / '+n+' fichiers',i/n));
+    jlog('Fichier source hors référence créé : « '+fh.name+' » ('+r.ok.length+' fichiers)');
+    pg.fin(`<p>✓ Fichier « ${esc(fh.name)} » créé (${await tailleDe(fh)}) : ${r.ok.length} fichier(s)${nMod?' (dont '+nMod+' modifié(s))':''}.</p><p class="prev">Vous pouvez l'envoyer à la personne qui gère la référence.</p>${rapportListe(r.ok.map(it=>it.p))}${r.echecs.length?'<p style="color:var(--r)"><b>'+r.echecs.length+' échec(s) :</b></p>'+rapportListe(r.echecs):''}`);
+  }catch(e){diagLog('dossier','création du fichier hors référence : '+diagErr(e));pg.fin('<p style="color:var(--r)">Échec : '+esc(e.message)+'</p>')}
 }
 /* v1.0 : connexion par code pour les onglets Éditeur et Administrateur (en attendant Cloudflare Access) */
 function loginEd(host,ok){
@@ -3210,15 +3249,15 @@ function secEd(h){
   const ok=ROOT&&canWrite();
   h.innerHTML=`<p class="prev">Outils réservés aux éditeurs. ${EDK.get()?'<button class="btn" id="edOut2" style="float:right">Se déconnecter</button>':'Mode local : accès ouvert.'}</p>
    <h3>Corriger les cours</h3><p>Ouvrez un chapitre : le bouton « Modifier le cours » (version corrigée, « Correction terminée », modification des exercices) n'apparaît que pour les éditeurs connectés, avec un dossier source relié sur Chrome ou Edge.</p>
-   <h3 style="margin-top:18px">Dossiers à partager</h3>
-   <div style="margin:10px 0"><button class="btn pri" id="eRef" title="Pour la personne qui gère le dossier de référence : produit une copie propre de votre dossier source, à partager en privé entre utilisateurs.">1. Créer un dossier source « de référence »</button><div class="prev" style="margin-top:3px">Copie tout votre dossier source, sauf <code>_archives</code>, <code>_Données personnelles</code> et <code>_manifestes</code>.</div></div>
-   <div style="margin:10px 0"><button class="btn" id="eHors" title="Pour envoyer vos ajouts à la personne qui gère le dossier de référence : ne contient que ce que la référence du site ne connaît pas.">2. Créer un dossier source « hors référence »</button><div class="prev" style="margin-top:3px">Ne copie que les fichiers absents de la référence du site : à envoyer à celui qui la complète.</div></div>
+   <h3 style="margin-top:18px">Fichiers sources à partager</h3>
+   <div style="margin:10px 0"><button class="btn pri" id="eRef" title="Pour la personne qui gère la référence : produit un fichier source compressé (une copie propre de votre dossier source), à partager en privé entre utilisateurs.">1. Créer un fichier source « de référence »</button><div class="prev" style="margin-top:3px">Un seul fichier compressé qui contient tout votre dossier source, sauf <code>_archives</code>, <code>_Données personnelles</code> et <code>_manifestes</code>.</div></div>
+   <div style="margin:10px 0"><button class="btn" id="eHors" title="Pour envoyer vos ajouts à la personne qui gère la référence : ne contient que ce que la référence du site ne connaît pas.">2. Créer un fichier source « hors référence »</button><div class="prev" style="margin-top:3px">Un seul fichier compressé, avec seulement les fichiers absents de la référence du site : à envoyer à celui qui la complète.</div></div>
    <div class="card" style="margin-top:14px">    <h3>Outil de fusion : comparer, puis fusionner</h3>
     ${MAJ?'<div class="sit" style="background:#fff6e2;border-left:4px solid #FCA70F;padding:8px 12px;border-radius:4px;margin-bottom:10px"><b>Une mise à jour est peut-être disponible :</b> la référence du site a changé depuis votre dernière vérification.</div>':''}
     <p>La fusion se fait en <b>deux étapes</b> :</p>
-    <ol><li><b>Comparer.</b> Vous choisissez un autre dossier source de votre ordinateur (celui d'un camarade, une nouvelle version…). ADC Lab le compare au vôtre <u>sans rien modifier</u> et dresse la liste : fichiers nouveaux, versions plus récentes, et <b>conflits</b> quand le même passage d'un cours corrigé a été modifié des deux côtés.</li>
+    <ol><li><b>Comparer.</b> Vous choisissez un autre <b>dossier source</b> ou <b>fichier source</b> (celui d'un camarade, une nouvelle version, un fichier « hors référence »…). ADC Lab le compare au vôtre <u>sans rien modifier</u> et dresse la liste : fichiers nouveaux, versions plus récentes, et <b>conflits</b> quand le même passage d'un cours corrigé a été modifié des deux côtés.</li>
     <li><b>Fusionner.</b> Vous cochez ce que vous voulez garder, vous résolvez les conflits un par un, puis vous confirmez. Seulement alors ADC Lab écrit dans votre dossier ; chaque fichier remplacé est d'abord archivé dans <code>_archives</code>.</li></ol>
-    <div class="bar"><button class="btn pri" id="pFus"${ok?'':' disabled'}>Étape 1 : comparer avec un autre dossier source…</button></div>
+    <div class="bar"><button class="btn pri" id="pFus"${ok?'':' disabled'}>Étape 1 : comparer avec un autre dossier ou fichier source…</button></div>
     ${ok?'':'<p class="prev">Ouvrez d\'abord votre dossier source avec l\'enregistrement activé.</p>'}
     <p style="margin-top:12px"><b>Que proposer ?</b></p>
     ${chk('cCours','Cours (cours et cours corrigés)',SET.cats.cours)}${chk('cEx','Exercices et autres fichiers des chapitres',SET.cats.exercices)}${chk('cAnn','Annales',SET.cats.annales)}${chk('cRes','Ressources étudiantes',SET.cats.ressources)}
@@ -3357,14 +3396,52 @@ function fiche3(moi,eux){
 }
 async function dirChemin(root,parts){let d=root;for(const p of parts)d=await d.getDirectoryHandle(p,{create:true});return d}
 async function copierVers(dest,nom,fh){const f=await fh.getFile(),w=await(await dest.getFileHandle(nom,{create:true})).createWritable();await w.write(f);await w.close()}
-async function fusionOuvrir(){
+/* Dossier virtuel construit à partir d'un fichier source (ZIP) : même interface qu'un dossier, pour l'outil de comparaison. */
+class ZH{
+  constructor(n,k,zf,e){this.name=n;this.kind=k;this.zf=zf;this.e=e;if(k==='directory')this.kids=new Map()}
+  async*entries(){for(const x of [...this.kids])yield x}
+  async getFile(){
+    const ext=(/\.[^.]+$/.exec(this.name)||[''])[0].toLowerCase(),b=await zipBlob(this.zf,this.e);
+    return new File([b],this.name,{lastModified:this.e.t||Date.now(),type:MIMES[ext]||''});
+  }
+  async isSameEntry(o){return o===this}
+}
+async function zipVersDossier(f){
+  const idx=(await zipLire(f)).filter(e=>e.p!=='_mobile.json');
+  if(!idx.length)throw new Error('Le fichier ne contient aucun document.');
+  const tops=new Set(idx.map(e=>e.p.split('/')[0])),racine=idx.some(e=>!e.p.includes('/'));
+  if(tops.size===1&&!racine&&idx.every(e=>e.p.split('/').length>1)){const t=[...tops][0]+'/';idx.forEach(e=>{e.p=e.p.slice(t.length)})}
+  if(!idx.some(e=>e.p.split('/').length>=3))throw new Error('Ce fichier ne ressemble pas à un fichier source (aucun chapitre trouvé).');
+  const root=new ZH(f.name,'directory',f,null);
+  for(const e of idx){
+    const ps=e.p.split('/').filter(x=>x&&x!=='.'&&x!=='..');if(!ps.length)continue;
+    let d=root;for(const x of ps.slice(0,-1)){let k=d.kids.get(x);if(!k){k=new ZH(x,'directory',f,null);d.kids.set(x,k)}d=k}
+    d.kids.set(ps[ps.length-1],new ZH(ps[ps.length-1],'file',f,e));
+  }
+  return root;
+}
+function fusionOuvrir(){
   if(!ROOT||!canWrite()){besoinSync();return}
   if(!window.showDirectoryPicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
-  let h;try{h=await window.showDirectoryPicker({mode:'read',id:'adc-fusion'})}catch(e){if(e.name!=='AbortError')alert('Impossible d\'ouvrir le dossier : '+e.message);return}
-  try{if(await h.isSameEntry(ROOT)){alert('C\'est le même dossier que celui rattaché à ADC Lab. Choisissez un autre dossier source.');return}}catch(e){}
-  const d=boite('Comparaison en cours…','<p id="fProg">Lecture des dossiers…</p>',[{t:'Annuler',fn:()=>{FUS.stop=true}}],true);
+  const choisirFichier=async()=>{
+    if(window.showOpenFilePicker){try{const [fh]=await window.showOpenFilePicker({id:'adc-fusion-f',types:ZIP_TYPES,multiple:false});return await fh.getFile()}catch(e){if(e.name!=='AbortError')alert('Impossible d\'ouvrir le fichier : '+e.message);return null}}
+    return new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.zip,application/zip';i.onchange=()=>ok(i.files[0]||null);i.click()});
+  };
+  boite('Comparer avec un autre dossier ou fichier source',`<p>Que voulez-vous comparer avec votre dossier source ?</p><p class="prev">Un <b>dossier source</b> est un dossier de votre ordinateur ; un <b>fichier source</b> est un fichier compressé (par exemple un fichier « de référence » ou « hors référence »). Rien n'est modifié à cette étape.</p>`,
+   [{t:'Annuler'},
+    {t:'Un fichier source…',fn:async()=>{const f=await choisirFichier();if(!f)return false;setTimeout(()=>fusionLance(null,f),0)}},
+    {t:'Un dossier source…',pri:true,fn:async()=>{
+      let h;try{h=await window.showDirectoryPicker({mode:'read',id:'adc-fusion'})}catch(e){if(e.name!=='AbortError')alert('Impossible d\'ouvrir le dossier : '+e.message);return false}
+      try{if(await h.isSameEntry(ROOT)){alert('C\'est le même dossier que celui rattaché à ADC Lab. Choisissez un autre dossier source.');return false}}catch(e){}
+      setTimeout(()=>fusionLance(h,null),0)}}]);
+}
+async function fusionLance(h,f){
+  const d=boite('Comparaison en cours…','<p id="fProg">Lecture des sources…</p>',[{t:'Annuler',fn:()=>{FUS.stop=true}}],true);
   FUS.stop=false;
-  try{await fusionAnalyse(h,t=>{const p=document.getElementById('fProg');if(p)p.textContent=t})}catch(e){d.close();alert('Comparaison impossible : '+e.message);return}
+  try{
+    if(f)h=await zipVersDossier(f);
+    await fusionAnalyse(h,t=>{const p=document.getElementById('fProg');if(p)p.textContent=t});
+  }catch(e){d.close();alert('Comparaison impossible : '+e.message);return}
   if(FUS.stop)return;
   d.close();fusionAfficher();
 }
@@ -3438,7 +3515,7 @@ function fusionAfficher(){
   const its=FUS.items;
   const par=new Map();its.forEach(x=>{if(!par.has(x.ch))par.set(x.ch,[]);par.get(x.ch).push(x)});
   const nConf=its.reduce((n,x)=>n+(x.conf?x.conf.length:0),0);
-  const sum=`<p><b>Dossier comparé :</b> ${esc(FUS.autre.name)} — ${FUS.stats.ident} fichier(s) identique(s) ignoré(s), ${its.length} différence(s) dans ${par.size} chapitre(s), dont <b style="color:${COULEUR.conf}">${nConf} conflit(s) à trancher</b>.</p>
+  const sum=`<p><b>Source comparée :</b> ${esc(FUS.autre.name)} — ${FUS.stats.ident} fichier(s) identique(s) ignoré(s), ${its.length} différence(s) dans ${par.size} chapitre(s), dont <b style="color:${COULEUR.conf}">${nConf} conflit(s) à trancher</b>.</p>
    <p class="prev">Vert : sans risque (nouveau fichier ou modification des éditeurs seuls). Orange : conflit, vous choisissez. Vos propres modifications sont toujours conservées par défaut. Chaque fichier remplacé est d'abord mis de côté dans <code>_archives</code>.</p>`;
   if(!its.length){boite('Comparaison terminée',sum+'<p>✓ Rien à mettre à jour : votre dossier contient déjà tout.</p>',[{t:'Fermer',pri:true}],true);return}
   const bloc=(x,i)=>{
