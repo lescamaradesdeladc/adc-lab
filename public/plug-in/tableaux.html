@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableaux de référence</title>
+<style>
+:root{--o:#FCA70F;--od:#c97f00;--t:#0F2830;--bg:#f5f6f6;--line:#dfe3e4;--g:#154150;--r:#C8433B;--mut:#5d747a;--tx2:#33494f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:0 auto;padding:26px 34px 60px}
+.ttl{display:flex;align-items:stretch;gap:16px;margin:6px 0 10px}
+.ttl-bar{width:7px;border-radius:4px;background:linear-gradient(180deg,var(--o),var(--od));flex:none}
+.ttl h1{margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--t)}
+.contrib{font-size:11.5px;color:var(--mut);margin:7px 0 0;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.contrib b{color:var(--od);font-weight:700}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:16px 0 20px}
+.tab{padding:10px 18px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tab:hover{color:var(--t)}
+.tab.on{color:var(--t);border-bottom-color:var(--o)}
+.tab-pane{display:none}.tab-pane.on{display:block}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;white-space:nowrap}
+.btn:hover{border-color:var(--o)}
+.btn.on,.btn.pri{background:var(--o);border-color:var(--o);color:var(--t);font-weight:600}
+.seg,.tbl-filter,.unit-toggle,.rec-result-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button,.tbl-filter button,.unit-toggle button,.rec-result-toggle button{border:0;background:none;padding:6px 14px;font-weight:600;color:var(--mut)}
+.seg button:hover,.tbl-filter button:hover,.unit-toggle button:hover,.rec-result-toggle button:hover{color:var(--t)}
+.seg button.on,.tbl-filter button.on,.unit-toggle button.on,.rec-result-toggle button.on{background:var(--t);color:#fff}
+input[type=text],input[type=number]{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--t)}
+input[type=text]:focus,input[type=number]:focus{outline:2px solid #fca70f66;border-color:var(--o)}
+input[type=number]{-moz-appearance:textfield}
+input[type=range]{accent-color:var(--o);cursor:pointer}
+.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 18px}
+.tbx-tabs{
+  display: flex;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 16px 16px 0;
+}
+.tbx-tab{
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #dfe3e4;
+  background: #f5f6f6;
+  color: #5d747a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  
+  letter-spacing: .04em;
+  transition: border-color .15s, background .15s;
+}
+.tbx-tab.active{
+  border-color: #154150;
+  background: #E7F0F1;
+  color: #5E9C83;
+}
+.tbx-panel{ display: none; }
+.tbx-panel.active{ display: block; }
+.sci-wrap, .ags-wrap{ min-height: 100%; }
+.sci-wrap{
+  
+  font-size: 0.82rem;
+  color: #0F2830;
+  background: #eef3f4;
+  padding: 2rem 1rem 3rem;
+}
+.sci-container{
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+.sci-header{
+  background: #FFFFFF;
+  padding: 2rem 2.5rem 1.5rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.sci-header-title{
+  
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  letter-spacing: 0.05em;
+  color: #154150;
+  display: block;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.sci-header-subtitle{
+  
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #33494f;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 6px;
+}
+.sci-card{
+  background: #FFFFFF;
+  border-radius: 4px;
+  padding: 0;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+.sci-section-header{
+  background: #154150;
+  padding: 0.7rem 1.8rem;
+  
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sci-table{
+  width: 100%;
+  border-collapse: collapse;
+}
+.sci-table thead th{
+  
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #154150;
+  background: #eef3f4;
+  padding: 0.6rem 1.8rem;
+  text-align: left;
+  border-bottom: 2px solid #154150;
+}
+.sci-table thead th:first-child{ width: 26%; }
+.sci-table tbody tr{ border-bottom: 1px solid #EDE8E0; }
+.sci-table tbody tr:last-child{ border-bottom: none; }
+.sci-table tbody tr:nth-child(odd){ background: #FFFFFF; }
+.sci-table tbody tr:nth-child(even){ background: #f8fafa; }
+.sci-table tbody tr:hover{ background: #F4F7F9; }
+.sci-table tbody td{
+  padding: 0.7rem 1.8rem;
+  vertical-align: top;
+  line-height: 1.55;
+}
+.sci-table tbody td:first-child{
+  
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #154150;
+  white-space: nowrap;
+  padding-top: 0.82rem;
+  padding-bottom: 0.82rem;
+}
+.sci-bullet{
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #154150;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.sci-table tbody td:last-child{ color: #33494f; }
+.sci-table tbody td:last-child strong{ color: #0F2830; font-weight: 700; }
+.sci-footer{
+  text-align: center;
+  padding: 1rem 0 0;
+  
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #BFDCE0;
+}
+.ags-wrap{
+  
+  color: #0F2830;
+  background: #eef3f4;
+  padding: 2rem 1rem 3rem;
+}
+.ags-page{
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ags-header{
+  background: #FFFFFF;
+  padding: 2rem 2.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.ags-header-name{
+  
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #154150;
+  display: block;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ags-header-subtitle{
+  
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #33494f;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 6px;
+}
+.ags-section{
+  background: #FFFFFF;
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.ags-title{
+  
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #154150;
+  margin-bottom: 0.25rem;
+}
+.ags-subtitle{
+  
+  font-weight: 700;
+  color: #154150;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.ags-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.ags-card{
+  background: #eef3f4;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid transparent;
+}
+.ags-card:hover{ border-left-color: #154150 !important; }
+.ags-card-left{ display: flex; align-items: center; gap: 0.75rem; }
+.ags-dot{ width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.ags-dot.green{ background-color: #3B6E5A; }
+.ags-dot.amber{ background-color: #FCA70F; }
+.ags-dot.red{ background-color: #C62828; }
+.ags-dot.blue{ background-color: #154150; }
+.ags-label{  font-size: 0.82rem; font-weight: 400; color: #33494f; }
+.ags-label strong{ font-weight: 700; color: #0F2830; }
+.ags-value{  font-weight: 700; font-size: 1.1rem; text-align: right; white-space: nowrap; }
+.ags-val-green{ color: #3B6E5A; }
+.ags-val-amber{ color: #FCA70F; }
+.ags-val-red{ color: #C62828; }
+.ags-val-blue{ color: #154150; }
+.ags-card-totals{ background: #154150; border-left-color: #154150; margin-top: 0.5rem; }
+.ags-card-totals .ags-label{ color: rgba(255,255,255,0.85); font-weight: 700; }
+.ags-card-totals .ags-value{ color: #FFFFFF; font-size: 1.15rem; }
+.ags-legend{
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #BFDCE0;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.ags-legend-item{
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  
+  font-size: 0.7rem;
+  color: #33494f;
+  text-transform: uppercase;
+}
+.ags-note{
+  
+  font-size: 0.65rem;
+  color: #33494f;
+  margin-top: 1.5rem;
+  text-align: right;
+}
+@media (max-width: 600px){.ags-grid{ grid-template-columns: 1fr; }.ags-header, .ags-section{ padding: 1.5rem; }.ags-card{ padding: 1rem 1.25rem; }}
+.tbx-tabs{
+  display: flex;
+  gap: 8px;
+  padding: 16px 16px 0;
+  background: #eef3f4;
+}
+.tbx-tab{
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #dfe3e4;
+  background: #f5f6f6;
+  color: #5d747a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  
+  letter-spacing: .04em;
+  transition: border-color .15s, background .15s;
+}
+.tbx-tab.active{
+  border-color: #154150;
+  background: #E7F0F1;
+  color: #5E9C83;
+}
+.tbx-panel{ display: none; }
+.tbx-panel.active{ display: block; }
+.pnns-wrap{
+  
+  color: #0F2830;
+  background: #eef3f4;
+  padding: 2rem 1rem 3rem;
+}
+.pnns-page{
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+.pnns-header{
+  background: #FFFFFF;
+  padding: 2rem 2.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.pnns-header-name{
+  
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #154150;
+  display: block;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.pnns-header-subtitle{
+  
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #33494f;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 6px;
+}
+.pnns-section{
+  background: #FFFFFF;
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.pnns-title{
+  
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #154150;
+  margin-bottom: 0.25rem;
+}
+.pnns-subtitle{
+  
+  font-weight: 700;
+  color: #154150;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.pnns-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+.pnns-card{
+  background: #eef3f4;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid transparent;
+  transition: border-color 0.2s;
+}
+.pnns-card:hover{ border-left-color: #154150 !important; }
+.pnns-card-left{ display: flex; align-items: center; gap: 0.75rem; }
+.pnns-dot{ width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.pnns-dot.green{ background-color: #3B6E5A; }
+.pnns-dot.amber{ background-color: #FCA70F; }
+.pnns-dot.blue{ background-color: #154150; }
+.pnns-label{  font-size: 0.82rem; font-weight: 400; color: #33494f; }
+.pnns-label strong{ font-weight: 700; color: #0F2830; }
+.pnns-value{  font-weight: 700; font-size: 1.1rem; text-align: right; white-space: nowrap; }
+.pnns-val-green{ color: #3B6E5A; }
+.pnns-val-amber{ color: #FCA70F; }
+.pnns-val-blue{ color: #154150; }
+.pnns-legend{
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #BFDCE0;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.pnns-legend-item{
+  display: flex; align-items: center; gap: 0.4rem;
+   font-size: 0.7rem;
+  color: #33494f; text-transform: uppercase;
+}
+.pnns-note{
+   font-size: 0.65rem;
+  color: #33494f; margin-top: 1.5rem; text-align: right;
+}
+@media (max-width: 600px){.pnns-grid{ grid-template-columns: 1fr; gap: 16px; }.pnns-header, .pnns-section{ padding: 1.5rem; }.pnns-card{ padding: 1rem 1.25rem; }}
+.reg-wrap{
+  background: #eef3f4;
+  padding: 1.5rem 1rem 3rem;
+  
+}
+.reg-container{
+  max-width: 800px;
+  margin: 0 auto;
+}
+.reg-title{
+  
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #154150;
+  margin: 0 0 1rem 0;
+}
+.reg-table{
+  width: 100%;
+  border-collapse: collapse !important;
+  table-layout: auto !important;
+  white-space: normal !important;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.80rem;
+  color: #0F2830;
+}
+.reg-table th, .reg-table td{
+  white-space: normal !important;
+  word-break: normal;
+}
+.reg-table thead tr{ background: #154150; }
+.reg-table thead th{
+  
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding: 10px 12px;
+  text-align: left;
+}
+.reg-table thead th:first-child{ width: 22%; }
+.reg-table thead th:nth-child(2){ width: 28%; }
+.reg-table thead th:nth-child(3),
+.reg-table thead th:nth-child(4){ width: 25%; }
+.reg-table tbody tr{ border-bottom: 1px solid #e6ebed; }
+.reg-table tbody tr:last-child{ border-bottom: none; }
+#tbx-portions thead th{
+  background: #154150;
+  
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding: .85rem 1rem;
+  text-align: left;
+  position: static;
+  cursor: default;
+  border-bottom: none;
+  vertical-align: top;
+  line-height: 1.4;
+}
+#tbx-portions thead th:first-child{ width: 22%; text-align: left; padding-left: 1rem; }
+#tbx-portions tbody td{
+  
+  font-size: 0.81rem;
+  color: #0F2830;
+  padding: .55rem 1rem;
+  vertical-align: top;
+  line-height: 1.55;
+}
+#tbx-portions tbody td.portions-equiv{ color: #33494f; }
+#tbx-portions tbody td.portions-family{ padding: .75rem 1rem; }
+#tbx-portions tbody tr.portions-note td{
+  background: #F9F7F3;
+  font-size: 0.76rem;
+  color: #33494f;
+  font-style: italic;
+  padding: .45rem 1rem .55rem;
+  border-bottom: 2px solid #eef3f4 !important;
+}
+#tbx-portions tbody tr{ border-bottom: 1px solid #eef3f4; }
+#tbx-portions tbody tr:last-child{ border-bottom: none; }
+#tbx-portions tbody tr.portions-spacer{ border-bottom: none; }
+#tbx-portions tbody tr.portions-spacer td{ padding-bottom: 0; }
+.reg-table tbody tr:nth-child(even){ background: #f8fafa; }
+.reg-table tbody tr:nth-child(odd){ background: #FFFFFF; }
+.reg-table tbody tr:hover{ background: #EEF6F0; }
+.reg-table td{
+  padding: 9px 12px;
+  vertical-align: top;
+  line-height: 1.45;
+  color: #0F2830;
+}
+.reg-table td:first-child{
+  
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #154150;
+}
+.reg-table td:nth-child(3){ color: #154150; }
+.reg-table td:nth-child(4){ color: #33494f; }
+.reg-badge-av{
+  display: inline-block;
+  background: #EAF3EF; color: #2F5E4B;
+  font-size: 0.65rem; 
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 3px; margin-bottom: 4px;
+}
+.reg-badge-in{
+  display: inline-block;
+  background: #FAECE7; color: #993C1D;
+  font-size: 0.65rem; 
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 3px; margin-bottom: 4px;
+}
+.ped-btn{
+  width:100%; text-align:left; padding:11px 16px;
+  border:1.5px solid #E0DAD0; border-radius:8px; background:#faf8f4;
+   font-size:0.88rem; color:#0F2830;
+  cursor:pointer; transition:border-color .15s, background .15s;
+  line-height:1.4;
+}
+.ped-btn:hover:not(:disabled){ border-color:#154150; background:#E7F0F1; }
+.ped-btn.correct{ border-color:#154150; background:#E7F0F1; color:#3B6E5A; font-weight:700; }
+.ped-btn.wrong{ border-color:#c94040; background:#fdf0f0; color:#c94040; }
+.ped-btn.reveal{ border-color:#154150; background:#E7F0F1; color:#3B6E5A; font-weight:700; }
+.ped-btn:disabled{ cursor:default; }.nu-filters{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 14px}
+@media(max-width:820px){.nu-filters{grid-template-columns:1fr}}
+.nu-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.nu-box h3{margin:0 0 6px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+.nu-box h3 .sp{flex:1}
+.nu-mini{font-size:12px;padding:2px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--tx2);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600}
+.nu-mini:hover{border-color:var(--o)}
+.nu-grp{border-top:1px solid #eef3f4;padding:4px 0}
+.nu-grp:first-of-type{border-top:0}
+.nu-grp summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font-weight:700;font-size:13.5px;color:var(--t);padding:2px 0}
+.nu-grp summary::-webkit-details-marker{display:none}
+.nu-grp summary:before{content:"▸";color:var(--mut);font-size:11px;width:10px}
+.nu-grp[open] summary:before{content:"▾"}
+.nu-grp summary .cnt{margin-left:auto;font-weight:500;color:var(--mut);font-size:12px}
+.nu-items{display:flex;flex-wrap:wrap;gap:2px 14px;padding:3px 0 5px 22px}
+.nu-items label{font-size:13px;color:var(--tx2);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.nu-box input[type=checkbox]{accent-color:var(--g);width:15px;height:15px;margin:0}
+.nu-opts{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--tx2)}
+.nu-opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.nu-legend{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.ty,.lss{display:inline-block;font-size:.72em;font-weight:700;border-radius:4px;padding:1px 6px;margin:3px 4px 0 0;line-height:1.5}
+.ty.RNP{background:#e1f0e7;color:#256040}
+.ty.AS{background:#e1edf6;color:#245d84}
+.ty.mix{background:#eef0f1;color:#33494f}
+.lss{background:#fbe6e4;color:#9a3028}
+.nu-wrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:hidden;overflow-y:auto;max-height:78vh}
+.nu-tbl{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.nu-tbl.s2{font-size:12px}.nu-tbl.s3{font-size:11px}.nu-tbl.s4{font-size:10px}
+.nu-tbl th,.nu-tbl td{padding:8px 8px;vertical-align:top;overflow-wrap:anywhere;hyphens:auto;border-bottom:1px solid #eef3f4;border-right:1px solid #f1f4f5}
+.nu-tbl th:last-child,.nu-tbl td:last-child{border-right:0}
+.nu-tbl thead th{position:sticky;top:0;z-index:3;background:var(--g);color:#fff;text-align:left;font-size:.95em;line-height:1.3}
+.nu-tbl thead th small{display:block;font-weight:500;opacity:.8;font-size:.82em;margin-top:2px}
+.nu-tbl .c0{width:150px;position:sticky;left:0;z-index:2;background:#f8fafa;font-weight:700;color:var(--t)}
+.nu-tbl thead .c0{z-index:4;background:var(--g);color:#fff}
+.nu-tbl tr.gh td{background:#E7F0F1;color:var(--g);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85em;padding:6px 8px}
+.nu-tbl td .v{color:var(--t)}
+.nu-empty{padding:30px;text-align:center;color:var(--mut)}
+.nu-note{font-size:12px;color:var(--mut);margin-top:8px}
+.nu-split{padding:8px 12px;font-size:12.5px;color:var(--mut);background:#f8fafa;border-bottom:1px solid var(--line)}
+.nu-tbl+.nu-tbl{margin-top:18px;border-top:3px solid var(--line)}
+
+.tbx-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:14px 0 18px;position:static;background:none;padding:0;overflow:visible}
+.tbx-tab{padding:9px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap;border-radius:0;cursor:pointer;margin-bottom:-1px}
+.tbx-tab:hover{color:var(--t)}
+.tbx-tab.active{color:var(--t);border-bottom-color:var(--o);background:none}
+.nutri-cat-btn{border-radius:6px!important}
+.nutri-cat-btn.active,.nutri-cat-btn:hover{background:var(--t)!important;border-color:var(--t)!important;color:#fff!important}
+
+
+/* ===== Atelier v0.12 ===== */
+:root{--o:#FCA70F;--od:#D98900;--oj:#8A5600;--t:#0F2E37;--bg:#F1F7F8;--line:#DCECEE;--g:#154150;--r:#C8553D;--mut:#4d6870;--tx2:#2d474f}
+.ttl{display:block;margin:0 0 6px;padding:22px 28px 20px;border-radius:16px;color:#fff;background:radial-gradient(70% 140% at 100% 0%,rgba(252,167,15,.24) 0%,rgba(252,167,15,0) 55%),linear-gradient(120deg,#0F2E37 0%,#1E5A6B 60%,#2A7384 100%)}
+.ttl-bar{display:none}
+.ttl h1{color:#fff;font-size:30px}
+.ttl .sub{margin:7px 0 0;font-size:15px;line-height:1.45;color:#D6EBEE;max-width:680px}
+.ttl .contrib{color:#FFD27A;margin-top:12px}.ttl .contrib b{color:#fff}
+.tabs{gap:8px;border-bottom:0;margin:16px 0 18px;flex-wrap:wrap}
+.tab{border-radius:999px;padding:8px 18px;margin:0;background:#DCECEE;color:#154150;border:0}
+.tab:hover{background:#BFDCE0;color:#154150}
+.tab.on{background:#0F2E37;color:#fff;border:0;box-shadow:inset 0 -3px 0 #FCA70F}
+.btn{border-radius:999px;padding:7px 16px}
+.btn.on,.btn.pri{color:#0B242B;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="ttl"><span class="ttl-bar"></span><div><h1>Tableaux de référence</h1><p class="sub">Apports de référence, repères PNNS, acides gras et portions : les tableaux à portée de main.</p><div class="contrib">avec la contribution d'<b>Adrien Diététicien</b></div></div></div><div id="screen-tableaux">
+<div>
+  <div class="tbx-tabs">
+    <button class="tbx-tab active" onclick="tbx_show('nutri')">Apports nutritionnels</button>
+    <button class="tbx-tab"        onclick="tbx_show('pnns')">Repères PNNS</button>
+    <button class="tbx-tab"        onclick="tbx_show('sci')">Sciences des aliments</button>
+    <button class="tbx-tab"        onclick="tbx_show('ags')">Bilan lipidique</button>
+    <button class="tbx-tab"        onclick="tbx_show('reg')">Régimes alimentaires</button>
+    <button class="tbx-tab"        onclick="tbx_show('aga')">Acides Gras</button>
+    <button class="tbx-tab"        onclick="tbx_show('portions')">Portions &amp; Équivalences</button>
+  </div>
+
+  <!-- ONGLET APPORTS NUTRITIONNELS -->
+  <div id="tbx-nutri" class="tbx-panel active"><div id="nutri-app"></div></div>
+  <div id="tbx-pnns" class="tbx-panel">
+    <div class="pnns-wrap">
+<div class="pnns-page">
+  <div class="pnns-header">
+    <span class="pnns-header-name">Repères PNNS</span>
+    <span class="pnns-header-subtitle">Recommandations nutritionnelles</span>
+  </div>
+  <div class="pnns-section">
+    <p class="pnns-title">Repères Nutritionnels PNNS</p>
+    <p class="pnns-subtitle">Objectifs &amp; Recommandations alimentaires</p>
+    <div class="pnns-grid">
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Fruits et légumes</strong></span></div>
+        <span class="pnns-value pnns-val-green">5 fois / jour</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Produits céréaliers</strong></span></div>
+        <span class="pnns-value pnns-val-green">1 fois / jour</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Légumineuses</strong></span></div>
+        <span class="pnns-value pnns-val-green">2 fois / semaine</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#154150">
+        <div class="pnns-card-left"><span class="pnns-dot blue"></span><span class="pnns-label"><strong>Matières grasses</strong></span></div>
+        <span class="pnns-value pnns-val-blue">À équilibrer</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Fruits à coques</strong></span></div>
+        <span class="pnns-value pnns-val-green">1 fois / jour</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Produits laitiers</strong></span></div>
+        <span class="pnns-value pnns-val-green">1 à 2 fois / jour</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#FCA70F">
+        <div class="pnns-card-left"><span class="pnns-dot amber"></span><span class="pnns-label"><strong>Viandes et volaille</strong></span></div>
+        <span class="pnns-value pnns-val-amber">500 g / semaine</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#3B6E5A">
+        <div class="pnns-card-left"><span class="pnns-dot green"></span><span class="pnns-label"><strong>Poissons</strong></span></div>
+        <span class="pnns-value pnns-val-green">2 fois / semaine</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#FCA70F">
+        <div class="pnns-card-left"><span class="pnns-dot amber"></span><span class="pnns-label"><strong>Charcuterie</strong></span></div>
+        <span class="pnns-value pnns-val-amber">150 g max / semaine</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#154150">
+        <div class="pnns-card-left"><span class="pnns-dot blue"></span><span class="pnns-label"><strong>Boissons</strong></span></div>
+        <span class="pnns-value pnns-val-blue">Eau à volonté, Soda 1 verre/j</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#FCA70F">
+        <div class="pnns-card-left"><span class="pnns-dot amber"></span><span class="pnns-label"><strong>Alcool</strong></span></div>
+        <span class="pnns-value pnns-val-amber">10 U / semaine</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#FCA70F">
+        <div class="pnns-card-left"><span class="pnns-dot amber"></span><span class="pnns-label"><strong>Sucre</strong></span></div>
+        <span class="pnns-value pnns-val-amber">100 g / j (hors lactose)</span>
+      </div>
+      <div class="pnns-card" style="border-left-color:#FCA70F">
+        <div class="pnns-card-left"><span class="pnns-dot amber"></span><span class="pnns-label"><strong>Sel</strong></span></div>
+        <span class="pnns-value pnns-val-amber">&lt;10 g / j</span>
+      </div>
+    </div>
+    <div class="pnns-legend">
+      <span class="pnns-legend-item"><span class="pnns-dot green"></span> Cible recommandée</span>
+      <span class="pnns-legend-item"><span class="pnns-dot amber"></span> Limite / À respecter</span>
+      <span class="pnns-legend-item"><span class="pnns-dot blue"></span> Information / Variable</span>
+    </div>
+    <p class="pnns-note">Données de référence PNNS — Recommandations nutritionnelles</p>
+  </div>
+</div>
+</div>
+  </div>
+  <div id="tbx-sci" class="tbx-panel">
+    <div class="sci-wrap">
+<div class="sci-container">
+  <div class="sci-header">
+    <span class="sci-header-title">Recueil de Définitions</span>
+    <span class="sci-header-subtitle">Sciences des Aliments</span>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 1 — Réglementation des Aliments</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Paquet Hygiène</td><td>Ensemble de règlements européens applicables depuis le 1<sup>er</sup> janvier 2006 dans tous les États membres et à l'ensemble de la filière agroalimentaire, <strong>de la production primaire jusqu'à la distribution au consommateur final</strong>.</td></tr>
+      <tr><td><span class="sci-bullet"></span>INCO (Règlement n° 1169/2011)</td><td>Textes régissant les règles d'information du consommateur sur les denrées alimentaires. Les denrées ne doivent pas <strong>induire le consommateur en erreur</strong>.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 2 — Alimentation Durable</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Développement durable</td><td>Mode de développement qui répond aux besoins du présent <strong>sans compromettre la capacité des générations futures à répondre aux leurs</strong> (Rapport Brundtland, 1987).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Systèmes alimentaires</td><td>Ensemble des acteurs, des activités et des ressources nécessaires pour assurer l'alimentation humaine, <strong>de la production à la consommation</strong>, en passant par la transformation, la distribution et la gestion des déchets.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Transition alimentaire</td><td>Processus par lequel <strong>une société modifie le système alimentaire</strong> (production, transformation, distribution, consommation).</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 3 — Les Boissons</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Boisson</td><td>Liquide destiné à <strong>apaiser la soif</strong> et satisfaire les besoins en eau.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Eau de source</td><td>Eau microbiologiquement saine, issue de <strong>nappes souterraines</strong>, aux caractéristiques reconnues favorables à la santé, mais sans exigence de composition minérale stable.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Eau minérale naturelle</td><td>Eau microbiologiquement saine, provenant de <strong>nappes géologiquement protégées</strong>, avec composition minérale stable et pureté originelle garantie.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Boissons végétales</td><td>Boissons à base de végétaux (légumineuses, oléagineux, céréales, fruits, légumes) présentant une <strong>teneur variable en protéines, lipides et glucides</strong>, et non destinées à remplacer le lait comme source principale de calcium.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 4 — Les Corps Gras</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Lipides</td><td>Composés à caractère lipidique constitués d'acides gras (chaîne hydrocarbonée + groupe carboxylique). <strong>Rôles :</strong> réserves énergétiques, protection, structure membranaire, précurseurs hormonaux.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Lipides simples</td><td>Constitués uniquement de <strong>C, H, O</strong> (glycérides, cérides, stérides).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Lipides complexes</td><td>Contiennent en plus <strong>N, P, S ou osides</strong> (glycérophospholipides, sphingolipides).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Point de fumée</td><td>Température à partir de laquelle les corps gras <strong>émettent en continu des fumées</strong>, commencent à se décomposer et à se dénaturer.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Oxydation des corps gras</td><td>Réaction en plusieurs étapes (formation de peroxydes → décomposition en <strong>aldéhydes, cétones, alcools</strong>) provoquant un goût de rance et une dégradation des nutriments.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 5 — Les Féculents</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Féculents</td><td>Aliments riches en <strong>amidon</strong> (céréales, légumineuses, tubercules) utilisés principalement comme source de glucides complexes, de fibres et de protéines végétales.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Facteur limitant protéique</td><td>Acide aminé essentiel présent en quantité insuffisante dans une protéine alimentaire, <strong>limitant l'utilisation des autres acides aminés</strong> pour la synthèse protéique.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Index glycémique (IG)</td><td>Capacité d'un aliment à faire s'élever la <strong>glycémie après ingestion</strong>, par rapport à un glucide de référence (glucose = 100).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Acrélamide</td><td>Contaminant chimique de procédé se formant lors de <strong>cuissons à haute température (&gt;120°C)</strong> dans les aliments riches en amidon, par réaction de Maillard. Classé <strong>cancérogène probable (Groupe 2A)</strong>.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 6 — Les Ovoproduits</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Œuf</td><td>Corps organique élaboré dans le corps des animaux femelles ovipares. L'appellation « œuf » est réservée à celui de la <strong>poule</strong>.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Ovoproduit</td><td>Produits obtenus à partir de l'œuf, de ses composants ou mélanges, après <strong>élimination de la coquille</strong>, destinés à la consommation humaine (liquides, concentrés, séchés, congelés, etc.).</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 7 — Les Produits Laitiers</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Produits laitiers</td><td>Aliments dérivés du lait, <strong>principalement du lait de vache</strong>, mais aussi d'autres animaux (chèvre, brebis), classés en fonction des procédés de transformation.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 8 — Les Produits Sucrés</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Produits sucrés</td><td>Catégorie regroupant <strong>sucre, confitures, confiseries, produits glacés, miel, chocolat</strong>, etc., utilisés pour leur pouvoir sucrant, leur texture, leur conservation et leurs propriétés technologiques.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Pouvoir sucrant</td><td>Capacité d'un sucre à produire une <strong>sensation sucrée en bouche</strong>, comparée au saccharose (référence = 100). Ne doit pas être confondu avec l'index glycémique ou la valeur calorique.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-card">
+    <div class="sci-section-header"><span>📄</span> Fichier 9 — Viandes et Poissons</div>
+    <table class="sci-table"><thead><tr><th>Définition</th><th>Détails</th></tr></thead><tbody>
+      <tr><td><span class="sci-bullet"></span>Viande</td><td>Ensemble des parties consommables de certains <strong>animaux terrestres</strong> (mammifères, oiseaux).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Chair musculaire</td><td>Muscles striés constituant les <strong>viandes de boucherie, volailles et gibiers</strong>.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Abats</td><td>Muscles lisses ou viscères — <strong>abats « blancs »</strong> : cervelle, ris, pied ; <strong>abats « rouges »</strong> : foie, cœur, rognon.</td></tr>
+      <tr><td><span class="sci-bullet"></span>Charcuterie</td><td>Préparations alimentaires à base de viande et d'abats, <strong>crues ou cuites</strong> (salaisons, produits cuits, saucisses).</td></tr>
+      <tr><td><span class="sci-bullet"></span>Produits de la pêche</td><td>Animaux d'origine aquatique : <strong>poissons</strong> (d'eau douce, de mer, cartilagineux, osseux), <strong>mollusques</strong> (céphalopodes, coquillages) et <strong>crustacés</strong>.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="sci-footer">Sciences des Aliments · Recueil de Définitions</div>
+</div>
+</div>
+  </div>
+  <div id="tbx-ags" class="tbx-panel">
+    <div class="ags-wrap">
+<div class="ags-page">
+  <div class="ags-header">
+    <span class="ags-header-name">Acides Gras &amp; Cholestérol</span>
+    <span class="ags-header-subtitle">Recommandations — Profil lipidique</span>
+  </div>
+  <div class="ags-section">
+    <p class="ags-title">Bilan des Acides Gras &amp; Cholestérol</p>
+    <p class="ags-subtitle">Profil lipidique sanguin</p>
+    <div class="ags-grid">
+      <div class="ags-card" style="border-left-color:#FCA70F">
+        <div class="ags-card-left"><span class="ags-dot amber"></span><span class="ags-label"><strong>AGS Totaux</strong></span></div>
+        <span class="ags-value ags-val-amber">12%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>AGS Athérogènes</strong></span></div>
+        <span class="ags-value ags-val-green">8%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>AGMI</strong></span></div>
+        <span class="ags-value ags-val-green">15–20%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>AGPI w6</strong></span></div>
+        <span class="ags-value ags-val-green">4–6%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>AGPi w3</strong></span></div>
+        <span class="ags-value ags-val-green">1%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>AGPI w9</strong></span></div>
+        <span class="ags-value ags-val-green">&lt;5%</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#3B6E5A">
+        <div class="ags-card-left"><span class="ags-dot green"></span><span class="ags-label"><strong>Cholestérol</strong></span></div>
+        <span class="ags-value ags-val-green">&lt;300 mg/j</span>
+      </div>
+      <div class="ags-card" style="border-left-color:#FCA70F">
+        <div class="ags-card-left"><span class="ags-dot amber"></span><span class="ags-label"><strong>AG trans</strong></span></div>
+        <span class="ags-value ags-val-amber">2%</span>
+      </div>
+    </div>
+    <div class="ags-card ags-card-totals" style="margin-top:0.75rem">
+      <div class="ags-card-left"><span class="ags-dot" style="background:rgba(255,255,255,0.5)"></span><span class="ags-label">AGS Totaux</span></div>
+      <span class="ags-value">12%</span>
+    </div>
+    <div class="ags-legend">
+      <span class="ags-legend-item"><span class="ags-dot green"></span> Optimal</span>
+      <span class="ags-legend-item"><span class="ags-dot amber"></span> À surveiller</span>
+      <span class="ags-legend-item"><span class="ags-dot red"></span> Critique</span>
+      <span class="ags-legend-item"><span class="ags-dot blue"></span> Cible thérapeutique</span>
+    </div>
+    <p class="ags-note">Données biologiques — Profil lipidique sanguin</p>
+  </div>
+</div>
+</div>
+  </div>
+  <div id="tbx-reg" class="tbx-panel">
+    <div class="reg-wrap">
+<div class="reg-container">
+  <p class="reg-title">Comparatif des régimes alimentaires</p>
+  <table class="reg-table">
+    <thead>
+      <tr>
+        <th>Régime</th>
+        <th>Principe</th>
+        <th><span class="reg-badge-av">Avantages</span></th>
+        <th><span class="reg-badge-in">Inconvénients</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hypocalorique classique</td>
+        <td>Réduction calorique modérée (~500 kcal/j), tout en conservant un équilibre nutritionnel.</td>
+        <td>Durable, rééducation alimentaire, peu de risques nutritionnels.</td>
+        <td>Perte de poids plus lente, nécessite rigueur.</td>
+      </tr>
+      <tr>
+        <td>Très basse calorie (VLCD)</td>
+        <td>&lt;800 kcal/j via substituts de repas ou formules hyperprotéinées.</td>
+        <td>Perte de poids rapide, utile en cas d'obésité sévère.</td>
+        <td>Risque de carences, fatigue, effet rebond.</td>
+      </tr>
+      <tr>
+        <td>Hyperprotéiné</td>
+        <td>Apport élevé en protéines, pauvre en glucides et lipides.</td>
+        <td>Satiété, préserve la masse maigre, perte rapide.</td>
+        <td>Monotone, constipant, risque rénal si mal encadré.</td>
+      </tr>
+      <tr>
+        <td>Low carb</td>
+        <td>Limitation des glucides, recours accru aux protéines et lipides.</td>
+        <td>Perte rapide, régulation de l'appétit et de la glycémie.</td>
+        <td>Risque de carences, fatigue, dur à maintenir.</td>
+      </tr>
+      <tr>
+        <td>Cétogène</td>
+        <td>Très faible en glucides (&lt;10%), riche en lipides → cétose.</td>
+        <td>Coupe-faim naturel, perte rapide, bénéfices métaboliques.</td>
+        <td>Restrictif, suivi médical nécessaire, effets secondaires.</td>
+      </tr>
+      <tr>
+        <td>Jeûne intermittent (16:8)</td>
+        <td>Alternance de périodes de jeûne et de prises alimentaires.</td>
+        <td>Moins de contraintes alimentaires, bénéfices métaboliques.</td>
+        <td>Risque de suralimentation, pas adapté à tous les profils.</td>
+      </tr>
+      <tr>
+        <td>Volumétrique</td>
+        <td>Manger en grande quantité des aliments faibles en densité énergétique.</td>
+        <td>Satiété élevée, riche en fibres, facile à intégrer.</td>
+        <td>Moins de diversité gustative, perte plus lente.</td>
+      </tr>
+      <tr>
+        <td>Méditerranéen</td>
+        <td>Riche en fruits, légumes, légumineuses, poissons, huile d'olive, céréales complètes.</td>
+        <td>Protecteur cardiovasculaire, durable, agréable à suivre.</td>
+        <td>Moins adapté aux pertes rapides, nécessite éducation culinaire.</td>
+      </tr>
+      <tr>
+        <td>DASH</td>
+        <td>Réduction du sodium, augmentation fruits, légumes, produits laitiers faibles en gras, grains complets.</td>
+        <td>Excellent pour la santé cardiovasculaire et l'hypertension.</td>
+        <td>Pas orienté vers la perte de poids rapide, rigueur sur le sodium.</td>
+      </tr>
+      <tr>
+        <td>Mindful eating</td>
+        <td>Manger en prêtant attention aux sensations de faim, satiété, émotions. Ralentir, éliminer les distractions.</td>
+        <td>Réduction des compulsions, amélioration de la relation à la nourriture, durable.</td>
+        <td>Demande du temps pour intégrer les habitudes, pas une méthode rapide.</td>
+      </tr>
+      <tr>
+        <td>TCC appliquée à la perte de poids</td>
+        <td>Identifier pensées, croyances et comportements limitants. Travailler émotions, motivation, automatismes.</td>
+        <td>Approche globale, prévient les rechutes, favorise l'autonomie.</td>
+        <td>Nécessite accompagnement professionnel, processus plus long.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+  </div>
+  <div id="tbx-aga" class="tbx-panel">
+<style>
+.aga-wrap{background:#eef3f4;padding:2rem 1rem 3rem;}
+.aga-inner{max-width:860px;width:100%;margin:0 auto;}
+.aga-header{background:#FFFFFF;padding:2rem 2.5rem 1.5rem;margin-bottom:1.5rem;}
+.aga-title{font-size:clamp(2rem,6vw,3.2rem);font-weight:400;letter-spacing:0.05em;color:#154150;display:block;line-height:1;text-transform:uppercase;}
+.aga-subtitle{font-size:0.72rem;font-weight:600;letter-spacing:0.15em;color:#33494f;text-transform:uppercase;display:block;margin-top:6px;}
+.aga-section{background:#FFFFFF;padding:2rem 2.5rem;margin-bottom:1.5rem;}
+.aga-stitle{font-size:0.95rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#154150;margin:0 0 0.2rem 0;}
+.aga-ssub{font-weight:700;color:#154150;font-size:0.82rem;margin:0 0 1.5rem 0;}
+.aga-table{width:100%;border-collapse:collapse;table-layout:auto !important;white-space:normal !important;font-size:0.80rem;color:#0F2830;}
+.aga-table th,.aga-table td{white-space:normal !important;}
+.aga-table thead tr{background:#154150;}
+.aga-table th{font-weight:700;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#FFFFFF;padding:10px 12px;text-align:left;}
+.aga-table td{padding:9px 12px;vertical-align:top;line-height:1.5;color:#0F2830;}
+.aga-r-odd{background:#FFFFFF;border-bottom:1px solid #e6ebed;}
+.aga-r-even{background:#f8fafa;border-bottom:1px solid #e6ebed;}
+.aga-r-section td{background:#E7F0F1 !important;font-weight:700;font-size:0.70rem;letter-spacing:0.12em;text-transform:uppercase;color:#154150;padding:6px 12px;border-top:3px solid #154150;border-bottom:1px solid #BFDCE0;}
+.aga-name{font-weight:700;font-size:0.78rem;color:#154150;}
+.aga-nota{font-weight:700;font-size:0.80rem;color:#0F2830;}
+.aga-delta{color:#5d747a;font-size:0.68rem;font-weight:400;display:block;margin-top:2px;}
+.aga-abbr-tag{color:#154150;font-size:0.65rem;font-weight:700;display:block;margin-top:3px;letter-spacing:0.06em;}
+.aga-formula{font-size:0.79rem;line-height:1.7;color:#0F2830;}
+.aga-badge{display:inline-block;font-size:0.60rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-left:4px;vertical-align:middle;}
+.aga-b3{background:#EAF3EF;color:#2F5E4B;}
+.aga-b6{background:#E7F0F1;color:#154150;border:1px solid #BFDCE0;}
+.aga-bn{background:#f5f6f6;color:#33494f;border:1px solid #dfe3e4;}
+.aga-legend{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #BFDCE0;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;}
+.aga-leg-item{display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:#33494f;text-transform:uppercase;letter-spacing:0.05em;}
+.aga-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.tbx-tabs{gap:8px!important;border-bottom:0!important;margin:16px 0 18px!important}
+.tbx-tab{border-radius:999px!important;padding:8px 18px!important;margin:0!important;border:0!important;background:#DCECEE!important;color:#154150!important}
+.tbx-tab:hover{background:#BFDCE0!important}
+.tbx-tab.active{background:#0F2E37!important;color:#fff!important;box-shadow:inset 0 -3px 0 #FCA70F!important}
+</style>
+
+<div class="aga-wrap">
+  <div class="aga-inner">
+
+    <div class="aga-header">
+      <span class="aga-title">Acides Gras</span>
+      <span class="aga-subtitle">Structure chimique · Notation Cn:x · Positions Δ · Familles ω</span>
+    </div>
+
+    <div class="aga-section">
+      <p class="aga-stitle">Nomenclature &amp; Formules Développées</p>
+      <p class="aga-ssub">AGS — Saturés · AGMI — Monoinsaturés · AGPI ω6 / ω3 — Polyinsaturés essentiels</p>
+
+      <table class="aga-table">
+        <thead>
+          <tr>
+            <th style="width:26%">Nom</th>
+            <th style="width:18%">Notation</th>
+            <th>Formule développée</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr class="aga-r-section"><td colspan="3">Acides Gras Saturés (AGS) — aucune double liaison · R–COOH</td></tr>
+
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide butyrique</td>
+            <td class="aga-nota">C4:0</td>
+            <td class="aga-formula">CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide laurique</td>
+            <td class="aga-nota">C12:0</td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>10</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide myristique</td>
+            <td class="aga-nota">C14:0</td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>12</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide palmitique</td>
+            <td class="aga-nota">C16:0</td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>14</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide stéarique</td>
+            <td class="aga-nota">C18:0</td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>16</sub>–COOH</td>
+          </tr>
+
+          <tr class="aga-r-section"><td colspan="3">Acides Gras Monoinsaturés (AGMI) — 1 double liaison · COOH–(CH₂)n–CH=CH–(CH₂)m–CH₃</td></tr>
+
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide palmitoléique <span class="aga-badge aga-bn">ω7</span></td>
+            <td class="aga-nota">C16:1 <span class="aga-delta">Δ9 / ω7</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>5</sub>–CH=CH–(CH<sub>2</sub>)<sub>7</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide oléique <span class="aga-badge aga-bn">ω9</span></td>
+            <td class="aga-nota">C18:1 <span class="aga-delta">Δ9 / ω9</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>7</sub>–CH=CH–(CH<sub>2</sub>)<sub>7</sub>–COOH</td>
+          </tr>
+
+          <tr class="aga-r-section"><td colspan="3">Acides Gras Polyinsaturés ω6 (AGPI ω6) — essentiels, précurseurs prostaglandines</td></tr>
+
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide linoléique <span class="aga-badge aga-b6">ω6</span></td>
+            <td class="aga-nota">C18:2 <span class="aga-delta">Δ9,12 / ω6</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>4</sub>–CH=CH–CH<sub>2</sub>–CH=CH–(CH<sub>2</sub>)<sub>7</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide arachidonique <span class="aga-badge aga-b6">ω6</span></td>
+            <td class="aga-nota">C20:4 <span class="aga-delta">Δ5,8,11,14 / ω6</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>4</sub>–(CH=CH–CH<sub>2</sub>)<sub>4</sub>–CH<sub>2</sub>–CH<sub>2</sub>–COOH</td>
+          </tr>
+
+          <tr class="aga-r-section"><td colspan="3">Acides Gras Polyinsaturés ω3 (AGPI ω3) — essentiels, anti-inflammatoires</td></tr>
+
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide α-linolénique <span class="aga-badge aga-b3">ω3</span></td>
+            <td class="aga-nota">C18:3 <span class="aga-delta">Δ9,12,15 / ω3</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–CH<sub>2</sub>–CH=CH–CH<sub>2</sub>–CH=CH–CH<sub>2</sub>–CH=CH–(CH<sub>2</sub>)<sub>7</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-odd">
+            <td class="aga-name">Acide eicosapentaénoïque <span class="aga-badge aga-b3">ω3</span><span class="aga-abbr-tag">EPA</span></td>
+            <td class="aga-nota">C20:5 <span class="aga-delta">Δ5,8,11,14,17 / ω3</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–(CH<sub>2</sub>)<sub>5</sub>–CH=CH–(CH<sub>2</sub>)<sub>3</sub>–(CH=CH–CH<sub>2</sub>)<sub>4</sub>–COOH</td>
+          </tr>
+          <tr class="aga-r-even">
+            <td class="aga-name">Acide docosahexaénoïque <span class="aga-badge aga-b3">ω3</span><span class="aga-abbr-tag">DHA</span></td>
+            <td class="aga-nota">C22:6 <span class="aga-delta">Δ4,7,10,13,16,19 / ω3</span></td>
+            <td class="aga-formula">CH<sub>3</sub>–CH<sub>2</sub>–(CH=CH–CH<sub>2</sub>)<sub>6</sub>–CH<sub>2</sub>–COOH</td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div class="aga-legend">
+        <span class="aga-leg-item"><span class="aga-dot" style="background:#154150;"></span>AGS — Saturés</span>
+        <span class="aga-leg-item"><span class="aga-dot" style="background:#dfe3e4;"></span>AGMI — Monoinsaturés</span>
+        <span class="aga-leg-item"><span class="aga-dot" style="background:#BFDCE0;"></span>AGPI ω6</span>
+        <span class="aga-leg-item"><span class="aga-dot" style="background:#2F5E4B;"></span>AGPI ω3</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+  </div><!-- /tbx-aga -->
+
+  <!-- ONGLET PORTIONS & ÉQUIVALENCES -->
+  <div id="tbx-portions" class="tbx-panel">
+    <div style="padding:16px 16px 32px">
+      <div style="font-size:1rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#154150;margin-bottom:4px;">Portions &amp; Équivalences</div>
+      <div style="font-size:0.78rem;color:#33494f;margin-bottom:16px;">Repères pratiques pour la planification alimentaire &mdash; BTS Diététique</div>
+
+      <div style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 16px rgba(74,156,196,0.09)">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="background:#154150">
+              <th style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:.85rem 1rem;text-align:left;width:22%">Famille de produit</th>
+              <th style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:.85rem 1rem;text-align:left;width:32%">Portions</th>
+              <th style="font-size:0.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:.85rem 1rem;text-align:left;width:46%">Équivalences</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- PRODUITS LAITIERS -->
+            <tr class="portions-spacer">
+              <td rowspan="6" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#4A9CC4;display:block;line-height:1.3">Les produits laitiers</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 verre de lait</td><td class="portions-equiv">125 mL</td></tr>
+            <tr><td>1 bol de lait</td><td class="portions-equiv">200 à 250 mL</td></tr>
+            <tr><td>1 yaourt</td><td class="portions-equiv">125 g</td></tr>
+            <tr><td>1 petit suisse</td><td class="portions-equiv">30 ou 60 g</td></tr>
+            <tr><td>1 portion de fromage</td><td class="portions-equiv">20 g, 30 g (= ⅛ de camembert) ou 40 g</td></tr>
+            <tr class="portions-note"><td colspan="3">👉 Les quantités proposées doivent se faire de 10 g en 10 g</td></tr>
+
+            <!-- VPO -->
+            <tr class="portions-spacer">
+              <td rowspan="8" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#C94040;display:block;line-height:1.3">Les VPO</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 portion de VPO</td><td class="portions-equiv">100 à 125 g</td></tr>
+            <tr><td>1 steak haché</td><td class="portions-equiv">100 g</td></tr>
+            <tr><td>1 cuisse de poulet</td><td class="portions-equiv">140 à 180 g</td></tr>
+            <tr><td>2 œufs</td><td class="portions-equiv">100 g</td></tr>
+            <tr><td>1 filet de poisson</td><td class="portions-equiv">100 à 120 g</td></tr>
+            <tr><td>2 tranches de jambon</td><td class="portions-equiv">80 à 100 g</td></tr>
+            <tr><td>1 chipolata</td><td class="portions-equiv">50 g</td></tr>
+            <tr class="portions-note"><td colspan="3">👉 Les quantités proposées doivent se faire de 10 g en 10 g</td></tr>
+
+            <!-- PRODUITS CÉRÉALIERS -->
+            <tr class="portions-spacer">
+              <td rowspan="8" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#8B5E3C;display:block;line-height:1.3">Les produits céréaliers</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 portion de céréales (pâtes, riz cru)</td><td class="portions-equiv">200 à 250 g cuites = 60 à 75 g crues (100 g de riz cuit = 3 c.à.s = 30 g de riz cru)</td></tr>
+            <tr><td>1 portion de légumineuses</td><td class="portions-equiv">200 à 250 g cuites = 70 à 90 g crues (100 g de lentilles cuites = 3 c.à.s = 35 g de lentilles crues)</td></tr>
+            <tr><td>1 portion de pommes de terre</td><td class="portions-equiv">250 g — 1 pomme de terre moyenne = 150 g</td></tr>
+            <tr><td>1 tartine de pain</td><td class="portions-equiv">Petite 20 g</td></tr>
+            <tr><td>1 petit pain individuel</td><td class="portions-equiv">50 g</td></tr>
+            <tr><td>1 biscotte</td><td class="portions-equiv">Petite 10 g — Grande 20 g</td></tr>
+            <tr><td>1 tranche de pain de mie</td><td class="portions-equiv">35 g</td></tr>
+            <tr class="portions-note"><td colspan="3">👉 Les quantités proposées doivent se faire de 10 g en 10 g</td></tr>
+
+            <!-- FRUITS ET LÉGUMES -->
+            <tr class="portions-spacer">
+              <td rowspan="7" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#3A8C5A;display:block;line-height:1.3">Les fruits et légumes</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 fruit frais</td><td class="portions-equiv">150 g (orange, pomme, banane, ½ pamplemousse…)</td></tr>
+            <tr><td>1 « petit » fruit</td><td class="portions-equiv">50 g (prune, abricot, clémentine…)</td></tr>
+            <tr><td>1 compote</td><td class="portions-equiv">80 à 100 g (pot du commerce 100 g env.)</td></tr>
+            <tr><td>1 portion en entrée : crudité</td><td class="portions-equiv">100 à 150 g</td></tr>
+            <tr><td>1 entrée salade verte</td><td class="portions-equiv">30 g</td></tr>
+            <tr><td>1 portion de légumes en accompagnement</td><td class="portions-equiv">200 à 300 g pour un bien portant, à adapter si panachage avec féculents</td></tr>
+            <tr class="portions-note"><td colspan="3">👉 Il faut veiller à utiliser des multiples de 100 ou 150 g</td></tr>
+
+            <!-- MATIÈRES GRASSES -->
+            <tr class="portions-spacer">
+              <td rowspan="6" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#B07D1A;display:block;line-height:1.3">Les matières grasses</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 cuillère à soupe d'huile</td><td class="portions-equiv">10 g</td></tr>
+            <tr><td>1 cuillère à soupe de crème</td><td class="portions-equiv">15 g</td></tr>
+            <tr><td>1 noisette de beurre</td><td class="portions-equiv">5 g</td></tr>
+            <tr><td>1 « micro » tablette de beurre</td><td class="portions-equiv">12,5 g</td></tr>
+            <tr><td>1 cuillère à soupe de crème fraîche</td><td class="portions-equiv">30 g</td></tr>
+            <tr class="portions-note"><td colspan="3">👉 Les quantités proposées doivent se faire de 5 g en 5 g</td></tr>
+
+            <!-- PRODUITS SUCRÉS -->
+            <tr class="portions-spacer">
+              <td rowspan="8" class="portions-family">
+                <span style="font-weight:700;font-size:0.83rem;font-style:italic;color:#C94099;display:block;line-height:1.3">Les produits sucrés</span>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+            <tr><td>1 morceau de sucre N°4</td><td class="portions-equiv">5 g</td></tr>
+            <tr><td>1 cuillère à soupe de sucre rase</td><td class="portions-equiv">10 g</td></tr>
+            <tr><td>1 cuillère à soupe de sucre bombée</td><td class="portions-equiv">15 g</td></tr>
+            <tr><td>1 cannette de soda</td><td class="portions-equiv">33 cl dont 35 g de sucre</td></tr>
+            <tr><td>1 briquette de jus de fruits</td><td class="portions-equiv">20 cl dont 20 g de sucre</td></tr>
+            <tr><td>1 boule de glace</td><td class="portions-equiv">60 g dont 10 g de sucre</td></tr>
+            <tr style="border-bottom:none"><td>1 portion individuelle de confiture</td><td class="portions-equiv">30 g dont 20 g de sucre</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div><!-- /tbx-portions -->
+
+
+</div><!-- /background container -->
+</div><!-- /screen-tableaux --></div>
+<script>
+const POPS=[{"id": 0, "n": "Adultes bien portant", "g": "Référence adulte", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "AS", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "550 mg", "t": "AS", "l": ""}, "na": {"v": "1500 mg", "t": "AS", "l": "2 300 mg/j"}, "cl": {"v": "2300 mg", "t": "AS", "l": ""}, "k": {"v": "3500 mg", "t": "AS", "l": ""}, "zn": {"v": "H 9,4 / 11,7 / 14,0 mg — F 7,5 / 9,3 / 11,0 mg (selon phytates 300 / 600 / 900 mg/j)", "t": "RNP", "l": "25 mg/j"}, "io": {"v": "150 µg", "t": "AS", "l": "600 µg/j"}, "se": {"v": "70 µg", "t": "AS", "l": "255 µg/j"}, "cu": {"v": "H 1,9 mg — F 1,5 mg", "t": "AS", "l": "5 mg/j"}, "fl": {"v": "H 3,4 mg — F 2,9 mg", "t": "AS", "l": "7 mg/j"}, "mo": {"v": "95 µg", "t": "AS", "l": "600 µg/j"}, "vk": {"v": "79 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "1,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 10 mg/j ; nicotinamide 900 mg/j"}, "b5": {"v": "H 6 mg — F 5 mg", "t": "AS", "l": ""}, "b6": {"v": "H 1,7 mg — F 1,6 mg", "t": "RNP", "l": "12 mg/j"}, "b8": {"v": "40 µg", "t": "AS", "l": ""}, "b9": {"v": "330 µg EFA", "t": "RNP", "l": "1 000 µg/j (acide folique)"}, "b12": {"v": "4 µg", "t": "AS", "l": ""}, "ch": {"v": "400 mg", "t": "AS", "l": ""}}}, {"id": 1, "n": "Adulte dénutri", "g": "Dénutrition & Séniors", "c": {"en": {"v": "150 kJ/kg/j en progressive — 125 à 165 kJ/kg/j (poids actuel, dénutrition aiguë)", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 2, "n": "Sénior", "g": "Dénutrition & Séniors", "c": {"en": {"v": "H 9,6 MJ — F 7,8 MJ", "t": "", "l": ""}, "pr": {"v": "12–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "AS", "l": ""}, "ca": {"v": "950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "550 mg", "t": "AS", "l": ""}, "na": {"v": "1500 mg", "t": "AS", "l": "2 300 mg/j"}, "cl": {"v": "2300 mg", "t": "AS", "l": ""}, "k": {"v": "3500 mg", "t": "AS", "l": ""}, "zn": {"v": "H 9,4 / 11,7 / 14,0 mg — F 7,5 / 9,3 / 11,0 mg (selon phytates 300 / 600 / 900 mg/j)", "t": "RNP", "l": "25 mg/j"}, "io": {"v": "150 µg", "t": "AS", "l": "600 µg/j"}, "se": {"v": "70 µg", "t": "AS", "l": "255 µg/j"}, "cu": {"v": "H 1,9 mg — F 1,5 mg", "t": "AS", "l": "5 mg/j"}, "fl": {"v": "H 3,4 mg — F 2,9 mg", "t": "AS", "l": "7 mg/j"}, "mo": {"v": "95 µg", "t": "AS", "l": "600 µg/j"}, "vk": {"v": "79 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "1,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 10 mg/j ; nicotinamide 900 mg/j"}, "b5": {"v": "H 6 mg — F 5 mg", "t": "AS", "l": ""}, "b6": {"v": "H 1,7 mg — F 1,6 mg", "t": "RNP", "l": "12 mg/j"}, "b8": {"v": "40 µg", "t": "AS", "l": ""}, "b9": {"v": "330 µg EFA", "t": "RNP", "l": "1 000 µg/j (acide folique)"}, "b12": {"v": "4 µg", "t": "AS", "l": ""}, "ch": {"v": "400 mg", "t": "AS", "l": ""}}}, {"id": 3, "n": "Sénior dénutri", "g": "Dénutrition & Séniors", "c": {"en": {"v": "125–170 kJ/kg/j du poids actuel — (170–200 kJ/kg/j si hypercatabolisme)", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 4, "n": "F enceinte", "g": "Grossesse & Allaitement", "c": {"en": {"v": "T1 +0,3 = 9,1 MJ — T2 +1,1 = 9,9 MJ — T3 +2 = 10,8 MJ", "t": "", "l": ""}, "pr": {"v": "T1/T2 : 10–20 % — T3 : 12–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "2,3 L/j (eau totale)", "t": "AS", "l": ""}, "fi": {"v": "30 g", "t": "AS", "l": ""}, "ca": {"v": "950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "16 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "120 mg", "t": "RNP", "l": ""}, "va": {"v": "700 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "550 mg", "t": "AS", "l": ""}, "na": {"v": "1500 mg", "t": "AS", "l": "2 300 mg/j"}, "cl": {"v": "2300 mg", "t": "AS", "l": ""}, "k": {"v": "3500 mg", "t": "AS", "l": ""}, "zn": {"v": "9,1 / 10,9 / 12,6 mg (selon phytates 300 / 600 / 900 mg/j)", "t": "RNP", "l": "25 mg/j"}, "io": {"v": "200 µg", "t": "AS", "l": "600 µg/j"}, "se": {"v": "70 µg", "t": "AS", "l": "255 µg/j"}, "cu": {"v": "1,7 mg", "t": "AS", "l": ""}, "fl": {"v": "2,9 mg", "t": "AS", "l": "7 mg/j"}, "mo": {"v": "95 µg", "t": "AS", "l": "600 µg/j"}, "vk": {"v": "79 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ + 0,03 / 0,11 / 0,21 mg/j (T1 / T2 / T3)", "t": "RNP", "l": ""}, "b2": {"v": "1,9 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ + 0,5 / 1,7 / 3,3 mg EN/j (T1 / T2 / T3)", "t": "RNP", "l": ""}, "b5": {"v": "5 mg", "t": "AS", "l": ""}, "b6": {"v": "1,8 mg", "t": "RNP", "l": "12 mg/j"}, "b8": {"v": "40 µg", "t": "AS", "l": ""}, "b9": {"v": "600 µg EFA", "t": "AS", "l": "1 000 µg/j (acide folique)"}, "b12": {"v": "4,5 µg", "t": "AS", "l": ""}, "ch": {"v": "480 mg", "t": "AS", "l": ""}}}, {"id": 5, "n": "F allaitante", "g": "Grossesse & Allaitement", "c": {"en": {"v": "+2 MJ soit 10,8 MJ", "t": "", "l": ""}, "pr": {"v": "12–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "2,7 L/j (eau totale)", "t": "AS", "l": ""}, "fi": {"v": "30 g", "t": "AS", "l": ""}, "ca": {"v": "950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "16 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "170 mg", "t": "RNP", "l": ""}, "va": {"v": "1300 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "550 mg", "t": "AS", "l": ""}, "na": {"v": "1500 mg", "t": "AS", "l": "2 300 mg/j"}, "cl": {"v": "2300 mg", "t": "AS", "l": ""}, "k": {"v": "4000 mg", "t": "AS", "l": ""}, "zn": {"v": "10,4 / 12,2 / 13,9 mg (selon phytates 300 / 600 / 900 mg/j)", "t": "RNP", "l": "25 mg/j"}, "io": {"v": "200 µg", "t": "AS", "l": "600 µg/j"}, "se": {"v": "85 µg", "t": "AS", "l": "255 µg/j"}, "cu": {"v": "1,7 mg", "t": "AS", "l": ""}, "fl": {"v": "2,9 mg", "t": "AS", "l": "7 mg/j"}, "mo": {"v": "95 µg", "t": "AS", "l": "600 µg/j"}, "vk": {"v": "79 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ + 0,21 mg/j (0–6 mois)", "t": "RNP", "l": ""}, "b2": {"v": "2,0 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ + 3,3 mg EN/j (0–6 mois)", "t": "RNP", "l": ""}, "b5": {"v": "7 mg", "t": "AS", "l": ""}, "b6": {"v": "1,7 mg", "t": "RNP", "l": "12 mg/j"}, "b8": {"v": "45 µg", "t": "AS", "l": ""}, "b9": {"v": "500 µg EFA", "t": "RNP", "l": "1 000 µg/j (acide folique)"}, "b12": {"v": "5 µg", "t": "AS", "l": ""}, "ch": {"v": "520 mg", "t": "AS", "l": ""}}}, {"id": 6, "n": "Sportif", "g": "Activité physique & Travail", "c": {"en": {"v": "MB majoré de 5 à 10 %", "t": "", "l": ""}, "pr": {"v": "Loisir : 1–1,2 g/j — Compétition : 1,2–1,6 g (10–20 % AET)", "t": "", "l": ""}, "li": {"v": "15–20 % de l'AET", "t": "", "l": ""}, "gl": {"v": "50–60 % de l'AET", "t": "", "l": ""}, "ea": {"v": "Min. 2,6 L — ½ eau de boisson — 500 ml/h effort", "t": "", "l": ""}, "fi": {"v": "25–30 g (↓ compétition)", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "500–600 mg", "t": "", "l": ""}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "120 mg", "t": "", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 7, "n": "Métiers physiques", "g": "Activité physique & Travail", "c": {"en": {"v": "&gt;+25 à 50 % de l'AET", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "50–60 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 8, "n": "Obésité", "g": "Obésité", "c": {"en": {"v": "Hypoénergétique — -15 à 30 % des ingestas spontanés", "t": "", "l": ""}, "pr": {"v": "15–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % (30–40 % Sd métabolique)", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 9, "n": "Obèse sénior", "g": "Obésité", "c": {"en": {"v": "-1250 kJ/j (min. 6,2 MJ)", "t": "", "l": ""}, "pr": {"v": "15–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "25–30 g", "t": "", "l": ""}, "ca": {"v": "950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11 mg", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 10, "n": "DT1", "g": "Diabète", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "Ne jamais dépasser 15 % — 0,8 g/kg/j mini", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "45–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 11, "n": "DT2", "g": "Diabète", "c": {"en": {"v": "Normo ou hypoénergétique", "t": "", "l": ""}, "pr": {"v": "15 % de l'AET — 1,2 g/kg/j", "t": "", "l": ""}, "li": {"v": "35–40 % (30–40 % Sd métabolique)", "t": "", "l": ""}, "gl": {"v": "45–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 12, "n": "Dyslipidémies type 1", "g": "Dyslipidémies", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "20–25 % de l'AET", "t": "", "l": ""}, "li": {"v": "25 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 13, "n": "Dyslipidémies 2a/2b/3", "g": "Dyslipidémies", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 14, "n": "Dyslipidémies type 4", "g": "Dyslipidémies", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % — (40–45 % si gluco-dépendant)", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 15, "n": "Dyslipidémies type 5", "g": "Dyslipidémies", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 16, "n": "Athérosclérose", "g": "Pathologies cardiovasculaires", "c": {"en": {"v": "Légèrement hypoénergétique", "t": "", "l": ""}, "pr": {"v": "Légèrement hyperprotéiné", "t": "", "l": ""}, "li": {"v": "35–40 % — Normolipidique qualitatif", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "Contrôlé en sodium — 0,75 à 6 g sel/j (Na × 2,5 = NaCl)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 17, "n": "HTA", "g": "Pathologies cardiovasculaires", "c": {"en": {"v": "Hypoénergétique", "t": "", "l": ""}, "pr": {"v": "Légèrement hyperprotéiné", "t": "", "l": ""}, "li": {"v": "35–40 % — Normolipidique qualitatif", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "Contrôlé en sodium — 0,75 à 6 g sel/j (Na × 2,5 = NaCl)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 18, "n": "Insuffisance cardiaque", "g": "Pathologies cardiovasculaires", "c": {"en": {"v": "Hyperénergétique", "t": "", "l": ""}, "pr": {"v": "Hyperprotéiné", "t": "", "l": ""}, "li": {"v": "35–40 % — Normolipidique qualitatif", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "Contrôlé en sodium — 0,75 à 6 g sel/j (Na × 2,5 = NaCl)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 19, "n": "Post infarctus / AVC", "g": "Pathologies cardiovasculaires", "c": {"en": {"v": "Hypoénergétique suivant les lésions", "t": "", "l": ""}, "pr": {"v": "Légèrement hyperprotéiné", "t": "", "l": ""}, "li": {"v": "35–40 % — Normolipidique qualitatif", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "Contrôlé en sodium — 0,75 à 6 g sel/j (Na × 2,5 = NaCl)", "t": "", "l": ""}, "fi": {"v": "25–30 g — ½ soluble", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 20, "n": "Régime pauvre/sans fibre", "g": "Pathologies digestives & Fibres", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "Strict : 10–14 g — Pauvre : 15–20 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 21, "n": "Régime riche en fibre", "g": "Pathologies digestives & Fibres", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "25–50 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 22, "n": "MICI", "g": "Pathologies digestives & Fibres", "c": {"en": {"v": "Normo ou hyperénergétique", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "10–14 g (strict) / 15–20 g (pauvre) / riche en rémission", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 23, "n": "Maladie cœliaque", "g": "Pathologies digestives & Fibres", "c": {"en": {"v": "Normo ou hypoénergétique", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "10–14 g (strict) / 15–20 g (pauvre) puis 25 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 24, "n": "Pancréatites", "g": "Pathologies digestives & Fibres", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "20–25 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 25, "n": "Hépatites", "g": "Pathologies hépatiques (Zéro alcool)", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "15 % de l'AET — 1,2 g/kg/j", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % — max 5 % glucides simples", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11–16 mg (risque anémie — F 16 mg)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 26, "n": "Cirrhose compensée", "g": "Pathologies hépatiques (Zéro alcool)", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % — max 5 % glucides simples", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g impératif", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11–16 mg (risque anémie — F 16 mg)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 27, "n": "Cirrhose décompensée", "g": "Pathologies hépatiques (Zéro alcool)", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "15–20 % — 1,2–1,5 g/kg/j si dénutrition", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % — max 5 % glucides simples", "t": "", "l": ""}, "ea": {"v": "Restriction hydrique — 35 ml/kg/j +500 mL", "t": "", "l": ""}, "fi": {"v": "20–25 g (sauf si bonne tolérance)", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11–16 mg (risque anémie — F 16 mg)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 28, "n": "Lithiase cholestérolique", "g": "Pathologies hépatiques (Zéro alcool)", "c": {"en": {"v": "H 10,9 MJ — F 8,8 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "30–35 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "30 g", "t": "", "l": ""}, "ca": {"v": "18–24 ans : 1000 mg — ≥25 ans : 950 mg", "t": "RNP", "l": "2 500 mg/j"}, "mg": {"v": "H 380 mg — F 300 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (16 mg si pertes menstruelles élevées)", "t": "RNP", "l": "40 mg/j"}, "vc": {"v": "110 mg (+20 % fumeurs)", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "3 000 µg/j (rétinol)"}, "ve": {"v": "H 10 mg — F 9 mg", "t": "AS", "l": "300 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "", "t": "", "l": ""}, "na": {"v": "", "t": "", "l": ""}, "cl": {"v": "", "t": "", "l": ""}, "k": {"v": "", "t": "", "l": ""}, "zn": {"v": "", "t": "", "l": ""}, "io": {"v": "", "t": "", "l": ""}, "se": {"v": "", "t": "", "l": ""}, "cu": {"v": "", "t": "", "l": ""}, "fl": {"v": "", "t": "", "l": ""}, "mo": {"v": "", "t": "", "l": ""}, "vk": {"v": "", "t": "", "l": ""}, "b1": {"v": "", "t": "", "l": ""}, "b2": {"v": "", "t": "", "l": ""}, "b3": {"v": "", "t": "", "l": ""}, "b5": {"v": "", "t": "", "l": ""}, "b6": {"v": "", "t": "", "l": ""}, "b8": {"v": "", "t": "", "l": ""}, "b9": {"v": "", "t": "", "l": ""}, "b12": {"v": "", "t": "", "l": ""}, "ch": {"v": "", "t": "", "l": ""}}}, {"id": 29, "n": "0–12 mois", "g": "Pédiatrie", "c": {"en": {"v": "385 kJ/kg/j", "t": "", "l": ""}, "pr": {"v": "7–15 % de l'AET", "t": "", "l": ""}, "li": {"v": "0–6 m : 50–55 % — 6–12 m : 45–50 %", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,35 mL/kJ/j", "t": "", "l": ""}, "fi": {"v": "5–10 g", "t": "", "l": ""}, "ca": {"v": "0–6 m : 200 mg — 6–12 m : 280 mg", "t": "AS", "l": ""}, "mg": {"v": "0–6 m : 25 mg — 6–12 m : 80 mg", "t": "AS", "l": ""}, "fe": {"v": "0–6 m : 0,3 mg — 6–12 m : 11 mg", "t": "AS (0–6 m) ; RNP (6–12 m)", "l": ""}, "vc": {"v": "20 mg", "t": "AS", "l": ""}, "va": {"v": "0–6 m : 350 µg — 6–11 m : 250 µg", "t": "AS (0–6 m) ; RNP (6–11 m)", "l": ""}, "ve": {"v": "0–6 m : 4 mg — 6–11 m : 5 mg", "t": "AS", "l": "50 (4–6 m) ; 60 mg/j (6–11 m)"}, "vd": {"v": "10 µg", "t": "AS", "l": "25 (0–6 m) ; 35 µg/j (6–11 m)"}, "ph": {"v": "0–6 m : 100 mg — 6–11 m : 160 mg", "t": "AS", "l": ""}, "na": {"v": "0–6 m : 110 mg — 6–11 m : 370 mg", "t": "AS", "l": ""}, "cl": {"v": "0–6 m : 170 mg — 6–11 m : 570 mg", "t": "AS", "l": ""}, "k": {"v": "0–6 m : 400 mg — 6–11 m : 750 mg", "t": "AS", "l": ""}, "zn": {"v": "0–6 m : 2 mg — 6–11 m : 2,9 mg", "t": "AS", "l": ""}, "io": {"v": "0–6 m : 90 µg — 6–11 m : 70 µg", "t": "AS", "l": ""}, "se": {"v": "0–6 m : 12,5 µg — 6–11 m : 15 µg", "t": "AS", "l": "45 (4–6 m) ; 55 µg/j (7–11 m)"}, "cu": {"v": "0–6 m : 0,3 mg — 6–11 m : 0,5 mg", "t": "AS", "l": ""}, "fl": {"v": "0–6 m : 0,08 mg — 6–11 m : 0,4 mg", "t": "AS", "l": ""}, "mo": {"v": "0–6 m : 2 µg — 6–11 m : 30 µg", "t": "AS", "l": ""}, "vk": {"v": "0–6 m : 5 µg — 6–11 m : 10 µg", "t": "AS", "l": ""}, "b1": {"v": "0–6 m : 0,2 mg/j (AS) — 6–11 m : 0,1 mg/MJ (RNP)", "t": "AS (0–6 m) ; RNP (6–11 m)", "l": ""}, "b2": {"v": "0–6 m : 0,3 mg — 6–11 m : 0,4 mg", "t": "AS", "l": ""}, "b3": {"v": "0–6 m : 2 mg/j (AS) — 6–11 m : 1,6 mg EN/MJ (RNP)", "t": "AS (0–6 m) ; RNP (6–11 m)", "l": ""}, "b5": {"v": "0–6 m : 2 mg — 6–11 m : 3 mg", "t": "AS", "l": ""}, "b6": {"v": "0–6 m : 0,1 mg — 6–11 m : 0,3 mg", "t": "AS", "l": "2,2 (0–6 m) ; 2,5 mg/j (6–11 m)"}, "b8": {"v": "0–6 m : 4 µg — 6–11 m : 6 µg", "t": "AS", "l": ""}, "b9": {"v": "0–6 m : 65 µg — 6–11 m : 80 µg", "t": "AS", "l": ""}, "b12": {"v": "0–6 m : 0,4 µg — 6–11 m : 1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "0–6 m : 130 mg — 6–11 m : 160 mg", "t": "AS", "l": ""}}}, {"id": 30, "n": "1 an", "g": "Pédiatrie", "c": {"en": {"v": "H 4 MJ — F 3,8 MJ", "t": "", "l": ""}, "pr": {"v": "6–15 % — min. 10 g", "t": "", "l": ""}, "li": {"v": "45–50 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 mL/kJ/j", "t": "", "l": ""}, "fi": {"v": "10 g", "t": "AS", "l": ""}, "ca": {"v": "450 mg", "t": "RNP", "l": ""}, "mg": {"v": "180 mg", "t": "AS", "l": ""}, "fe": {"v": "5 mg", "t": "RNP", "l": "10 mg/j"}, "vc": {"v": "20 mg", "t": "RNP", "l": ""}, "va": {"v": "250 µg", "t": "RNP", "l": "800 µg/j"}, "ve": {"v": "7 mg", "t": "AS", "l": "100 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "50 µg/j"}, "ph": {"v": "250 mg", "t": "AS", "l": ""}, "na": {"v": "800 mg", "t": "AS", "l": "1 200 mg/j"}, "cl": {"v": "1200 mg", "t": "AS", "l": ""}, "k": {"v": "800 mg", "t": "AS", "l": ""}, "zn": {"v": "4,3 mg", "t": "RNP", "l": "7 mg/j"}, "io": {"v": "90 µg", "t": "AS", "l": "200 µg/j"}, "se": {"v": "15 µg", "t": "AS", "l": "70 µg/j"}, "cu": {"v": "0,8 mg", "t": "AS", "l": "1 mg/j"}, "fl": {"v": "0,6 mg", "t": "AS", "l": "1,5 mg/j"}, "mo": {"v": "35 µg", "t": "AS", "l": "100 µg/j"}, "vk": {"v": "29 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "0,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 2 mg/j ; nicotinamide 150 mg/j"}, "b5": {"v": "4 mg", "t": "AS", "l": ""}, "b6": {"v": "0,6 mg", "t": "RNP", "l": "3,2 mg/j"}, "b8": {"v": "20 µg", "t": "AS", "l": ""}, "b9": {"v": "120 µg EFA", "t": "RNP", "l": "200 µg/j (acide folique)"}, "b12": {"v": "1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "140 mg", "t": "AS", "l": ""}}}, {"id": 31, "n": "2 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 4,8 MJ — F 4,4 MJ", "t": "", "l": ""}, "pr": {"v": "6–15 % — min. 12 g", "t": "", "l": ""}, "li": {"v": "45–50 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 mL/kJ/j", "t": "", "l": ""}, "fi": {"v": "10 g", "t": "AS", "l": ""}, "ca": {"v": "450 mg", "t": "RNP", "l": ""}, "mg": {"v": "180 mg", "t": "AS", "l": ""}, "fe": {"v": "5 mg", "t": "RNP", "l": "10 mg/j"}, "vc": {"v": "20 mg", "t": "RNP", "l": ""}, "va": {"v": "250 µg", "t": "RNP", "l": "800 µg/j"}, "ve": {"v": "7 mg", "t": "AS", "l": "100 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "50 µg/j"}, "ph": {"v": "250 mg", "t": "AS", "l": ""}, "na": {"v": "800 mg", "t": "AS", "l": "1 200 mg/j"}, "cl": {"v": "1200 mg", "t": "AS", "l": ""}, "k": {"v": "800 mg", "t": "AS", "l": ""}, "zn": {"v": "4,3 mg", "t": "RNP", "l": "7 mg/j"}, "io": {"v": "90 µg", "t": "AS", "l": "200 µg/j"}, "se": {"v": "15 µg", "t": "AS", "l": "70 µg/j"}, "cu": {"v": "0,8 mg", "t": "AS", "l": "1 mg/j"}, "fl": {"v": "0,6 mg", "t": "AS", "l": "1,5 mg/j"}, "mo": {"v": "35 µg", "t": "AS", "l": "100 µg/j"}, "vk": {"v": "29 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "0,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 2 mg/j ; nicotinamide 150 mg/j"}, "b5": {"v": "4 mg", "t": "AS", "l": ""}, "b6": {"v": "0,6 mg", "t": "RNP", "l": "3,2 mg/j"}, "b8": {"v": "20 µg", "t": "AS", "l": ""}, "b9": {"v": "120 µg EFA", "t": "RNP", "l": "200 µg/j (acide folique)"}, "b12": {"v": "1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "140 mg", "t": "AS", "l": ""}}}, {"id": 32, "n": "3 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 5,1 MJ — F 4,8 MJ", "t": "", "l": ""}, "pr": {"v": "6–15 % — min. 12 g", "t": "", "l": ""}, "li": {"v": "45–50 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–50 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 mL/kJ/j", "t": "", "l": ""}, "fi": {"v": "10 g", "t": "AS", "l": ""}, "ca": {"v": "450 mg", "t": "RNP", "l": ""}, "mg": {"v": "180 mg", "t": "AS", "l": ""}, "fe": {"v": "4 mg", "t": "RNP", "l": "10 mg/j"}, "vc": {"v": "20 mg", "t": "RNP", "l": ""}, "va": {"v": "250 µg", "t": "RNP", "l": "800 µg/j"}, "ve": {"v": "7 mg", "t": "AS", "l": "100 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "50 µg/j"}, "ph": {"v": "250 mg", "t": "AS", "l": ""}, "na": {"v": "800 mg", "t": "AS", "l": "1 200 mg/j"}, "cl": {"v": "1200 mg", "t": "AS", "l": ""}, "k": {"v": "800 mg", "t": "AS", "l": ""}, "zn": {"v": "4,3 mg", "t": "RNP", "l": "7 mg/j"}, "io": {"v": "90 µg", "t": "AS", "l": "200 µg/j"}, "se": {"v": "15 µg", "t": "AS", "l": "70 µg/j"}, "cu": {"v": "0,8 mg", "t": "AS", "l": "1 mg/j"}, "fl": {"v": "0,6 mg", "t": "AS", "l": "1,5 mg/j"}, "mo": {"v": "35 µg", "t": "AS", "l": "100 µg/j"}, "vk": {"v": "29 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "0,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 2 mg/j ; nicotinamide 150 mg/j"}, "b5": {"v": "4 mg", "t": "AS", "l": ""}, "b6": {"v": "0,6 mg", "t": "RNP", "l": "3,2 mg/j"}, "b8": {"v": "20 µg", "t": "AS", "l": ""}, "b9": {"v": "120 µg EFA", "t": "RNP", "l": "200 µg/j (acide folique)"}, "b12": {"v": "1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "140 mg", "t": "AS", "l": ""}}}, {"id": 33, "n": "4–6 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 6,4 MJ — F 5,9 MJ", "t": "", "l": ""}, "pr": {"v": "6–16 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "14 g", "t": "AS", "l": ""}, "ca": {"v": "800 mg", "t": "RNP", "l": ""}, "mg": {"v": "210 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "4 mg", "t": "RNP", "l": "10 (3 ans) ; 15 mg/j (4–6 ans)"}, "vc": {"v": "30 mg", "t": "RNP", "l": ""}, "va": {"v": "300 µg", "t": "RNP", "l": "1 100 µg/j"}, "ve": {"v": "7 mg", "t": "AS", "l": "120 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "50 µg/j"}, "ph": {"v": "440 mg", "t": "AS", "l": ""}, "na": {"v": "1000 mg", "t": "AS", "l": "1 500 mg/j"}, "cl": {"v": "1500 mg", "t": "AS", "l": ""}, "k": {"v": "1100 mg", "t": "AS", "l": ""}, "zn": {"v": "5,5 mg", "t": "RNP", "l": "10 mg/j"}, "io": {"v": "90 µg", "t": "AS", "l": "250 µg/j"}, "se": {"v": "20 µg", "t": "AS", "l": "95 µg/j"}, "cu": {"v": "1,0 mg", "t": "AS", "l": "2 mg/j"}, "fl": {"v": "H 1,0 mg — F 0,9 mg", "t": "AS", "l": "2,5 mg/j"}, "mo": {"v": "65 µg", "t": "AS", "l": "200 µg/j"}, "vk": {"v": "42 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "0,7 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 3 mg/j ; nicotinamide 220 mg/j"}, "b5": {"v": "4,5 mg", "t": "AS", "l": ""}, "b6": {"v": "0,7 mg", "t": "RNP", "l": "4,5 mg/j"}, "b8": {"v": "25 µg", "t": "AS", "l": ""}, "b9": {"v": "140 µg EFA", "t": "RNP", "l": "300 µg/j (acide folique)"}, "b12": {"v": "1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "170 mg", "t": "AS", "l": ""}}}, {"id": 34, "n": "7–10 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 7,7 MJ — F 7,2 MJ", "t": "", "l": ""}, "pr": {"v": "7–17 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "16 g", "t": "AS", "l": ""}, "ca": {"v": "800 mg", "t": "RNP", "l": ""}, "mg": {"v": "240 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "6 mg", "t": "RNP", "l": "20 mg/j"}, "vc": {"v": "45 mg", "t": "RNP", "l": ""}, "va": {"v": "400 µg", "t": "RNP", "l": "1 500 µg/j"}, "ve": {"v": "9 mg", "t": "AS", "l": "160 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "50 µg/j"}, "ph": {"v": "440 mg", "t": "AS", "l": ""}, "na": {"v": "1000 mg (7–8 ans) ; 1200 mg (9–10 ans)", "t": "AS", "l": "1 500 (7–8 ans) ; 1 800 mg/j (9–10 ans)"}, "cl": {"v": "1500 mg (7–8 ans) ; 1900 mg (9–10 ans)", "t": "AS", "l": ""}, "k": {"v": "1800 mg", "t": "AS", "l": ""}, "zn": {"v": "7,4 mg", "t": "RNP", "l": "13 mg/j"}, "io": {"v": "90 µg", "t": "AS", "l": "300 µg/j"}, "se": {"v": "35 µg", "t": "AS", "l": "130 µg/j"}, "cu": {"v": "1,2 mg", "t": "AS", "l": "3 mg/j"}, "fl": {"v": "H 1,5 mg — F 1,4 mg", "t": "AS", "l": "2,5 (≤ 8 ans) ; 5 mg/j (9–10 ans)"}, "mo": {"v": "75 µg", "t": "AS", "l": "250 µg/j"}, "vk": {"v": "45 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "1,0 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 4 mg/j ; nicotinamide 350 mg/j"}, "b5": {"v": "5 mg", "t": "AS", "l": ""}, "b6": {"v": "1,0 mg", "t": "RNP", "l": "6,1 mg/j"}, "b8": {"v": "25 µg", "t": "AS", "l": ""}, "b9": {"v": "200 µg EFA", "t": "RNP", "l": "400 µg/j (acide folique)"}, "b12": {"v": "1,5 µg", "t": "AS", "l": ""}, "ch": {"v": "250 mg", "t": "AS", "l": ""}}}, {"id": 35, "n": "11–14 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 9,5 MJ — F 8,6 MJ", "t": "", "l": ""}, "pr": {"v": "9–19 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "19 g", "t": "AS", "l": ""}, "ca": {"v": "1150 mg", "t": "RNP", "l": ""}, "mg": {"v": "265 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "11 ans : 6 mg — 12–14 ans : 11 mg (F : 13 mg si pertes menstruelles élevées)", "t": "RNP", "l": "30 mg/j"}, "vc": {"v": "70 mg", "t": "RNP", "l": ""}, "va": {"v": "600 µg", "t": "RNP", "l": "2 000 µg/j"}, "ve": {"v": "10 mg", "t": "AS", "l": "220 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "640 mg", "t": "AS", "l": ""}, "na": {"v": "1200 mg (11–13 ans) ; 1500 mg (14 ans)", "t": "AS", "l": "1 800 (11–13 ans) ; 2 300 mg/j (14 ans)"}, "cl": {"v": "1900 mg (11–13 ans) ; 2300 mg (14 ans)", "t": "AS", "l": ""}, "k": {"v": "2700 mg", "t": "AS", "l": ""}, "zn": {"v": "10,7 mg", "t": "RNP", "l": "18 mg/j"}, "io": {"v": "120 µg", "t": "AS", "l": "450 µg/j"}, "se": {"v": "55 µg", "t": "AS", "l": "180 µg/j"}, "cu": {"v": "1,3 mg", "t": "AS", "l": "4 mg/j"}, "fl": {"v": "H 2,2 mg — F 2,3 mg", "t": "AS", "l": "5 mg/j"}, "mo": {"v": "80 µg", "t": "AS", "l": "400 µg/j"}, "vk": {"v": "45 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "1,4 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 6 mg/j ; nicotinamide 500 mg/j"}, "b5": {"v": "6 mg", "t": "AS", "l": ""}, "b6": {"v": "1,4 mg", "t": "RNP", "l": "8,6 mg/j"}, "b8": {"v": "35 µg", "t": "AS", "l": ""}, "b9": {"v": "270 µg EFA", "t": "RNP", "l": "600 µg/j (acide folique)"}, "b12": {"v": "2,5 µg", "t": "AS", "l": ""}, "ch": {"v": "340 mg", "t": "AS", "l": ""}}}, {"id": 36, "n": "15–17 ans", "g": "Pédiatrie", "c": {"en": {"v": "H 11,8 MJ — F 9,4 MJ", "t": "", "l": ""}, "pr": {"v": "10–20 % de l'AET", "t": "", "l": ""}, "li": {"v": "35–40 % de l'AET", "t": "", "l": ""}, "gl": {"v": "40–55 % de l'AET", "t": "", "l": ""}, "ea": {"v": "0,25 ml/kJ/j — 2,5 L (½ eau pure)", "t": "", "l": ""}, "fi": {"v": "21 g", "t": "AS", "l": ""}, "ca": {"v": "1150 mg", "t": "RNP", "l": ""}, "mg": {"v": "H 295 mg — F 225 mg", "t": "AS", "l": "250 mg/j (suppléments)"}, "fe": {"v": "H 11 mg — F 11 mg (13 mg si pertes menstruelles élevées)", "t": "RNP", "l": "35 mg/j"}, "vc": {"v": "100 mg", "t": "RNP", "l": ""}, "va": {"v": "H 750 µg — F 650 µg", "t": "RNP", "l": "2 600 µg/j"}, "ve": {"v": "H 10 mg — F 8 mg", "t": "AS", "l": "260 mg/j"}, "vd": {"v": "15 µg", "t": "AS", "l": "100 µg/j"}, "ph": {"v": "640 mg", "t": "AS", "l": ""}, "na": {"v": "1500 mg", "t": "AS", "l": "2 300 mg/j"}, "cl": {"v": "2300 mg", "t": "AS", "l": ""}, "k": {"v": "3500 mg", "t": "AS", "l": ""}, "zn": {"v": "H 14,2 mg — F 11,9 mg", "t": "RNP", "l": "22 mg/j"}, "io": {"v": "130 µg", "t": "AS", "l": "500 µg/j"}, "se": {"v": "70 µg", "t": "AS", "l": "230 µg/j"}, "cu": {"v": "H 1,5 mg — F 1,1 mg", "t": "AS", "l": "4 mg/j"}, "fl": {"v": "H 3,2 mg — F 2,8 mg", "t": "AS", "l": "7 mg/j"}, "mo": {"v": "80 µg", "t": "AS", "l": "500 µg/j"}, "vk": {"v": "45 µg", "t": "AS", "l": ""}, "b1": {"v": "0,1 mg/MJ", "t": "RNP", "l": ""}, "b2": {"v": "1,6 mg", "t": "RNP", "l": ""}, "b3": {"v": "1,6 mg EN/MJ", "t": "RNP", "l": "acide nicotinique 8 mg/j ; nicotinamide 700 mg/j"}, "b5": {"v": "H 6 mg — F 5 mg", "t": "AS", "l": ""}, "b6": {"v": "H 1,7 mg — F 1,6 mg", "t": "RNP", "l": "10,7 mg/j"}, "b8": {"v": "35 µg", "t": "AS", "l": ""}, "b9": {"v": "330 µg EFA", "t": "RNP", "l": "800 µg/j (acide folique)"}, "b12": {"v": "2,5 µg", "t": "AS", "l": ""}, "ch": {"v": "400 mg", "t": "AS", "l": ""}}}];
+const NUTS=[{"k": "en", "l": "Énergie", "g": "Énergie et macronutriments"}, {"k": "pr", "l": "Protéines", "g": "Énergie et macronutriments"}, {"k": "li", "l": "Lipides", "g": "Énergie et macronutriments"}, {"k": "gl", "l": "Glucides", "g": "Énergie et macronutriments"}, {"k": "ea", "l": "Eau", "g": "Énergie et macronutriments"}, {"k": "fi", "l": "Fibres", "g": "Énergie et macronutriments"}, {"k": "ca", "l": "Calcium", "g": "Minéraux"}, {"k": "ph", "l": "Phosphore", "g": "Minéraux"}, {"k": "mg", "l": "Magnésium", "g": "Minéraux"}, {"k": "na", "l": "Sodium", "g": "Minéraux"}, {"k": "cl", "l": "Chlore", "g": "Minéraux"}, {"k": "k", "l": "Potassium", "g": "Minéraux"}, {"k": "fe", "l": "Fer", "g": "Minéraux"}, {"k": "zn", "l": "Zinc", "g": "Minéraux"}, {"k": "io", "l": "Iode", "g": "Minéraux"}, {"k": "se", "l": "Sélénium", "g": "Minéraux"}, {"k": "cu", "l": "Cuivre", "g": "Minéraux"}, {"k": "fl", "l": "Fluor", "g": "Minéraux"}, {"k": "mo", "l": "Molybdène", "g": "Minéraux"}, {"k": "va", "l": "Vitamine A", "g": "Vitamines"}, {"k": "vd", "l": "Vitamine D", "g": "Vitamines"}, {"k": "ve", "l": "Vitamine E", "g": "Vitamines"}, {"k": "vk", "l": "Vitamine K", "g": "Vitamines"}, {"k": "b1", "l": "Vitamine B1", "g": "Vitamines"}, {"k": "b2", "l": "Vitamine B2", "g": "Vitamines"}, {"k": "b3", "l": "Vitamine B3 (PP)", "g": "Vitamines"}, {"k": "b5", "l": "Vitamine B5", "g": "Vitamines"}, {"k": "b6", "l": "Vitamine B6", "g": "Vitamines"}, {"k": "b8", "l": "Vitamine B8", "g": "Vitamines"}, {"k": "b9", "l": "Vitamine B9 (folates)", "g": "Vitamines"}, {"k": "b12", "l": "Vitamine B12", "g": "Vitamines"}, {"k": "vc", "l": "Vitamine C", "g": "Vitamines"}, {"k": "ch", "l": "Choline", "g": "Vitamines"}];
+(function(){
+var SEL_N=new Set(NUTS.map(function(n){return n.k})),
+    DEF_P=['Adultes bien portant','Sénior','F enceinte','F allaitante'],
+    SEL_P=new Set(POPS.filter(function(p){return DEF_P.indexOf(p.n)>=0}).map(function(p){return p.id})),
+    HIDE_EMPTY=true;
+var app=document.getElementById('nutri-app');
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+var NG=uniq(NUTS.map(function(n){return n.g})), PG=uniq(POPS.map(function(p){return p.g}));
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function box(kind,title,groups,items,sel){
+  var h='<div class="nu-box" data-kind="'+kind+'"><h3>'+title+'<span class="sp"></span><button class="nu-mini" data-act="all">Tout</button><button class="nu-mini" data-act="none">Aucun</button>'+(kind==='p'?'<button class="nu-mini" data-act="def">Par défaut</button>':'')+'</h3>';
+  groups.forEach(function(g,gi){
+    var its=items.filter(function(i){return i.g===g}),n=its.filter(function(i){return sel.has(i.id)}).length;
+    h+='<details class="nu-grp"'+(n>0?' open':'')+'><summary><input type="checkbox" data-grp="'+esc(g)+'"'+(n===its.length?' checked':'')+'><span>'+esc(g)+'</span><span class="cnt">'+n+'/'+its.length+'</span></summary><div class="nu-items">'+
+      its.map(function(i){return '<label><input type="checkbox" data-id="'+i.id+'"'+(sel.has(i.id)?' checked':'')+'>'+esc(i.l)+'</label>'}).join('')+'</div></details>';
+  });
+  return h+'</div>';
+}
+function build(){
+  var openState={};app.querySelectorAll('details.nu-grp').forEach(function(d){var b=d.closest('.nu-box').dataset.kind;openState[b+d.querySelector('span').textContent]=d.open});
+  var nit=NUTS.map(function(n){return {id:n.k,l:n.l,g:n.g}}), pit=POPS.map(function(p){return {id:p.id,l:p.n,g:p.g}});
+  app.innerHTML='<div class="nu-filters">'+box('n','Nutriments',NG,nit,SEL_N)+box('p','Populations',PG,pit,SEL_P)+'</div>'+
+   '<div class="nu-opts"><label><input type="checkbox" id="nuHide"'+(HIDE_EMPTY?' checked':'')+'> Masquer les nutriments sans valeur pour la sélection</label></div>'+
+   '<p class="nu-legend"><span class="ty RNP">RNP</span> référence nutritionnelle pour la population &nbsp; <span class="ty AS">AS</span> apport satisfaisant &nbsp; <span class="lss">LSS</span> limite supérieure de sécurité. Une case vide : pas de valeur dans la référence ANSES/EFSA pour cette population.</p>'+
+   '<div class="nu-wrap" id="nuWrap"></div><div class="nu-note">Valeurs par jour. AET = apport énergétique total. H = homme, F = femme, m = mois.</div>';
+  Object.keys(openState).forEach(function(k){});
+  app.querySelectorAll('details.nu-grp').forEach(function(d){var b=d.closest('.nu-box').dataset.kind,k=b+d.querySelector('span').textContent;if(k in openState)d.open=openState[k]});
+  app.querySelectorAll('input[data-grp]').forEach(function(c){
+    var box=c.closest('.nu-box'),g=c.dataset.grp,kind=box.dataset.kind,ids=(kind==='n'?NUTS.filter(function(n){return n.g===g}).map(function(n){return n.k}):POPS.filter(function(p){return p.g===g}).map(function(p){return p.id})),S=kind==='n'?SEL_N:SEL_P;
+    var k=ids.filter(function(i){return S.has(i)}).length;c.indeterminate=k>0&&k<ids.length;
+    c.addEventListener('click',function(e){e.stopPropagation()});
+    c.addEventListener('change',function(){ids.forEach(function(i){c.checked?S.add(i):S.delete(i)});build()});
+  });
+  app.querySelectorAll('input[data-id]').forEach(function(c){c.addEventListener('change',function(){
+    var kind=c.closest('.nu-box').dataset.kind,S=kind==='n'?SEL_N:SEL_P,id=kind==='n'?c.dataset.id:+c.dataset.id;c.checked?S.add(id):S.delete(id);build()})});
+  app.querySelectorAll('.nu-mini').forEach(function(b){b.addEventListener('click',function(){
+    var kind=b.closest('.nu-box').dataset.kind,S=kind==='n'?SEL_N:SEL_P,act=b.dataset.act;S.clear();
+    if(act==='all'){(kind==='n'?NUTS.map(function(n){return n.k}):POPS.map(function(p){return p.id})).forEach(function(i){S.add(i)})}
+    if(act==='def'){POPS.filter(function(p){return DEF_P.indexOf(p.n)>=0}).forEach(function(p){S.add(p.id)})}
+    build()})});
+  document.getElementById('nuHide').addEventListener('change',function(e){HIDE_EMPTY=e.target.checked;build()});
+  table();
+}
+function cellHTML(c){
+  if(!c||(!c.v&&!c.t&&!c.l))return '';
+  var h=c.v?'<div class="v">'+c.v+'</div>':'';
+  if(c.t&&c.v)h+='<span class="ty '+(c.t.indexOf(';')>=0?'mix':c.t.split(' ')[0])+'">'+esc(c.t)+'</span>';
+  if(c.l&&c.v)h+='<span class="lss">LSS : '+esc(c.l)+'</span>';
+  return h;
+}
+function table(){
+  var pops=POPS.filter(function(p){return SEL_P.has(p.id)}),W=document.getElementById('nuWrap');
+  var nuts=NUTS.filter(function(n){return SEL_N.has(n.k)});
+  if(HIDE_EMPTY)nuts=nuts.filter(function(n){return pops.some(function(p){return p.c[n.k]&&p.c[n.k].v})});
+  if(!pops.length||!nuts.length){W.innerHTML='<div class="nu-empty">Sélectionnez au moins un nutriment et une population.</div>';return}
+  var CH=8,out='';
+  for(var s0=0;s0<pops.length;s0+=CH){
+    var pp=pops.slice(s0,s0+CH),cls=pp.length<=6?'':' s2';
+    var h='<table class="nu-tbl'+cls+'"><thead><tr><th class="c0">Nutriment</th>'+pp.map(function(p){return '<th>'+esc(p.n)+'<small>'+esc(p.g)+'</small></th>'}).join('')+'</tr></thead><tbody>',g='';
+    nuts.forEach(function(n){
+      if(n.g!==g){g=n.g;h+='<tr class="gh"><td colspan="'+(pp.length+1)+'">'+esc(g)+'</td></tr>'}
+      h+='<tr><td class="c0">'+esc(n.l)+'</td>'+pp.map(function(p){return '<td>'+cellHTML(p.c[n.k])+'</td>'}).join('')+'</tr>';
+    });
+    out+=h+'</tbody></table>';
+  }
+  W.innerHTML=(pops.length>CH?'<div class="nu-split">Au-delà de '+CH+' populations, le tableau est découpé en plusieurs blocs pour rester lisible sans défilement horizontal.</div>':'')+out;
+}
+build();
+})();
+
+function tbx_show(id){
+  var order=['nutri','pnns','sci','ags','reg','aga','portions'];
+  order.forEach(function(k){document.getElementById('tbx-'+k).classList.toggle('active',k===id)});
+  document.querySelectorAll('.tbx-tab').forEach(function(b,i){b.classList.toggle('active',order[i]===id)});
+}
+</script>
+<script>try{parent.postMessage('adc-outils-ok','*')}catch(e){}</script>
+<script>/* ADC Lab : mémoire de défilement (v0.15) */(function(){try{if(parent===window)return;var t=0;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){parent.postMessage({adcScrollY:window.scrollY||document.documentElement.scrollTop||0},"*")},120)},{passive:true});addEventListener("message",function(e){var d=e.data;if(!d||typeof d.adcScrollTo!=="number")return;var y=d.adcScrollTo,n=0,iv=setInterval(function(){scrollTo(0,y);if(++n>15||(n>2&&Math.abs((window.scrollY||0)-y)<3))clearInterval(iv)},150)})}catch(e){}})();</script>
+</body>
+</html>

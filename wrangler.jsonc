@@ -1,0 +1,24 @@
+{
+  "name": "adc-lab",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-24",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "STATS" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "Session" },
+      { "name": "COMPTEUR", "class_name": "Compteur" },
+      { "name": "LIMITEUR", "class_name": "Limiteur" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Session"] },
+    { "tag": "v2", "new_sqlite_classes": ["Compteur", "Limiteur"] }
+  ]
+}

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculateur énergétique</title>
+<style>
+:root{--o:#FCA70F;--od:#c97f00;--t:#0F2830;--bg:#f5f6f6;--line:#dfe3e4;--g:#154150;--r:#C8433B;--mut:#5d747a;--tx2:#33494f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1050px;margin:0 auto;padding:26px 34px 60px}
+.ttl{display:flex;align-items:stretch;gap:16px;margin:6px 0 10px}
+.ttl-bar{width:7px;border-radius:4px;background:linear-gradient(180deg,var(--o),var(--od));flex:none}
+.ttl h1{margin:0;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--t)}
+.contrib{font-size:11.5px;color:var(--mut);margin:7px 0 0;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.contrib b{color:var(--od);font-weight:700}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:16px 0 20px}
+.tab{padding:10px 18px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tab:hover{color:var(--t)}
+.tab.on{color:var(--t);border-bottom-color:var(--o)}
+.tab-pane{display:none}.tab-pane.on{display:block}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;white-space:nowrap}
+.btn:hover{border-color:var(--o)}
+.btn.on,.btn.pri{background:var(--o);border-color:var(--o);color:var(--t);font-weight:600}
+.seg,.tbl-filter,.unit-toggle,.rec-result-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button,.tbl-filter button,.unit-toggle button,.rec-result-toggle button{border:0;background:none;padding:6px 14px;font-weight:600;color:var(--mut)}
+.seg button:hover,.tbl-filter button:hover,.unit-toggle button:hover,.rec-result-toggle button:hover{color:var(--t)}
+.seg button.on,.tbl-filter button.on,.unit-toggle button.on,.rec-result-toggle button.on{background:var(--t);color:#fff}
+input[type=text],input[type=number]{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--t)}
+input[type=text]:focus,input[type=number]:focus{outline:2px solid #fca70f66;border-color:var(--o)}
+input[type=number]{-moz-appearance:textfield}
+input[type=range]{accent-color:var(--o);cursor:pointer}
+.card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 18px}
+
+h2{margin:0;font-size:18px}
+.sect{margin-top:26px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13.5px;margin:2px 0 14px}
+.status{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.status.on{background:var(--o);color:var(--t)}
+.status.off{background:#e6ebed;color:var(--mut)}
+.ce-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:12px}
+@media(max-width:820px){.ce-layout{grid-template-columns:1fr}}
+.ce-section-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 6px}
+.ce-tabs,.ce-sex-row{display:flex;gap:6px}
+.ce-tab,.ce-sex-btn{flex:1;padding:7px 0;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--tx2);font-weight:600}
+.ce-tab:hover,.ce-sex-btn:hover,.ce-nap-btn:hover{border-color:var(--o)}
+.ce-tab.active,.ce-sex-btn.active,.ce-nap-btn.active{background:var(--t);border-color:var(--t);color:#fff}
+.ce-slider-row{display:flex;align-items:center;gap:8px}
+.ce-slider-row input[type=range]{flex:1}
+.ce-slider-row input[type=number]{width:72px;text-align:center}
+.ce-unit{font-size:13px;color:var(--mut);min-width:28px}
+.ce-nap-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ce-nap-btn{padding:4px 10px;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--tx2)}
+.nap-switch{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.nap-switch .act{color:var(--t);font-weight:700}
+.switch{width:46px;height:26px;border-radius:99px;border:1px solid #b9c4c7;background:#cfd8dc;position:relative;padding:0;transition:background .15s}
+.switch i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
+.switch[aria-checked=true]{background:var(--o);border-color:var(--od)}
+.switch[aria-checked=true] i{left:22px}
+.nap-block{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.nap-off{opacity:.45;filter:grayscale(1);cursor:pointer}
+.nap-off *{pointer-events:none}
+.nap-used{font-size:13px;color:var(--mut);margin-top:8px}.nap-used b{color:var(--t);font-size:15px}
+.ce-res-card,.ce-be-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.ce-res-lbl{font-size:12px;color:var(--mut)}
+.ce-imc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ce-imc-val{font-size:30px;font-weight:700;line-height:1.1;margin-top:2px}
+.ce-imc-unit{font-size:14px;color:var(--mut);font-weight:400}
+.ce-imc-cat{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:5px;margin-top:4px;display:inline-block}
+.ce-pi-val{font-size:15px;font-weight:700;margin-top:4px}
+.ce-gauge-wrap{margin:4px 0 0}
+.ce-gauge-track{height:8px;border-radius:4px;position:relative}
+.ce-gauge-needle{position:absolute;top:-5px;width:3px;height:18px;border-radius:2px;background:var(--t);transform:translateX(-50%);transition:left .3s cubic-bezier(.4,0,.2,1)}
+.ce-gauge-labels{position:relative;height:16px;margin-top:3px}
+.ce-gauge-lbl{font-size:11px;color:var(--mut);position:absolute;transform:translateX(-50%)}
+.ce-mb-val{font-size:20px;font-weight:700;margin-top:3px}
+.ce-formula-short{font-size:13px;color:var(--tx2);margin-top:3px}
+.ce-be-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ce-be-unit{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin-bottom:3px}
+.ce-be-val{font-size:28px;font-weight:700;color:var(--t)}
+.ce-hint{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.6}
+.ce-eq{font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0}
+.nap-sec{border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px 22px}
+.result-card{background:#f8fafa;border:1px solid var(--line);border-radius:10px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.result-nap{font-size:40px;font-weight:700;line-height:1}
+.result-label{font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.result-desc{font-size:14px;color:var(--tx2);margin-top:6px}
+.total-line{font-size:14px;color:var(--tx2);text-align:right}.total-line span{color:var(--t);font-weight:700}
+.warn{font-size:12.5px;color:var(--r);margin-top:4px;text-align:right}
+.nap-table{width:100%;border-collapse:collapse}
+.nap-row td{padding:10px 6px;border-bottom:1px solid #eef3f4;vertical-align:middle}
+.nap-row:last-child td{border-bottom:none}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;font-size:13px;font-weight:700}
+.nap-val{font-size:12px;color:var(--mut);white-space:nowrap;margin-top:2px}
+.nap-label{font-size:14px;color:var(--tx2);line-height:1.45}
+.col-badge{width:40px}.col-info{min-width:200px;padding-right:16px!important}.col-slider{width:34%}.col-input{width:96px;text-align:right;white-space:nowrap}
+.nap-t{width:66px;padding:4px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.nap-table input[type=range]{width:100%}
+.unit{font-size:12.5px;color:var(--mut)}
+
+
+/* ===== Atelier v0.12 ===== */
+:root{--o:#FCA70F;--od:#D98900;--oj:#8A5600;--t:#0F2E37;--bg:#F1F7F8;--line:#DCECEE;--g:#154150;--r:#C8553D;--mut:#4d6870;--tx2:#2d474f}
+.ttl{display:block;margin:0 0 6px;padding:22px 28px 20px;border-radius:16px;color:#fff;background:radial-gradient(70% 140% at 100% 0%,rgba(252,167,15,.24) 0%,rgba(252,167,15,0) 55%),linear-gradient(120deg,#0F2E37 0%,#1E5A6B 60%,#2A7384 100%)}
+.ttl-bar{display:none}
+.ttl h1{color:#fff;font-size:30px}
+.ttl .sub{margin:7px 0 0;font-size:15px;line-height:1.45;color:#D6EBEE;max-width:680px}
+.ttl .contrib{color:#FFD27A;margin-top:12px}.ttl .contrib b{color:#fff}
+.tabs{gap:8px;border-bottom:0;margin:16px 0 18px;flex-wrap:wrap}
+.tab{border-radius:999px;padding:8px 18px;margin:0;background:#DCECEE;color:#154150;border:0}
+.tab:hover{background:#BFDCE0;color:#154150}
+.tab.on{background:#0F2E37;color:#fff;border:0;box-shadow:inset 0 -3px 0 #FCA70F}
+.btn{border-radius:999px;padding:7px 16px}
+.btn.on,.btn.pri{color:#0B242B;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ttl"><span class="ttl-bar"></span><div><h1>Calculateur énergétique</h1><p class="sub">Métabolisme de base, dépense énergétique et niveau d'activité physique sur 24 h.</p><div class="contrib">avec la contribution d'<b>Adrien Diététicien</b></div></div></div>
+<section class="sect">
+<h2>Besoins énergétiques</h2>
+<div class="ce-layout">
+  <div class="ce-left">
+    <div class="ce-section-label">Formule</div>
+    <div class="ce-tabs">
+      <button class="ce-tab active" onclick="ceSetFormula('black',this)">Black &amp; al. (1996)</button>
+      <button class="ce-tab" onclick="ceSetFormula('hb',this)">Harris &amp; Benedict</button>
+    </div>
+    <div class="ce-section-label" style="margin-top:16px">Sexe</div>
+    <div class="ce-sex-row">
+      <button class="ce-sex-btn active" onclick="ceSetSex('H',this)">Homme</button>
+      <button class="ce-sex-btn" onclick="ceSetSex('F',this)">Femme</button>
+    </div>
+    <div class="ce-section-label" style="margin-top:16px">Poids</div>
+    <div class="ce-slider-row">
+      <input type="range" id="ce-sl-poids" min="30" max="200" step="0.1" value="70" oninput="ceSync('poids',this.value)">
+      <input type="number" id="ce-in-poids" min="30" max="200" step="0.1" value="70.0" oninput="ceSync('poids',this.value)">
+      <span class="ce-unit">kg</span>
+    </div>
+    <div class="ce-section-label" style="margin-top:14px">Taille</div>
+    <div class="ce-slider-row">
+      <input type="range" id="ce-sl-taille" min="100" max="220" step="1" value="170" oninput="ceSync('taille',this.value)">
+      <input type="number" id="ce-in-taille" min="100" max="220" step="1" value="170" oninput="ceSync('taille',this.value)">
+      <span class="ce-unit">cm</span>
+    </div>
+    <div class="ce-section-label" style="margin-top:14px">Âge</div>
+    <div class="ce-slider-row">
+      <input type="range" id="ce-sl-age" min="1" max="100" step="1" value="30" oninput="ceSync('age',this.value)">
+      <input type="number" id="ce-in-age" min="1" max="100" step="1" value="30" oninput="ceSync('age',this.value)">
+      <span class="ce-unit">ans</span>
+    </div>
+    <div class="ce-section-label" style="margin-top:16px">NAP utilisé pour les besoins</div>
+    <div class="nap-switch">
+      <span id="swL" class="act">Curseur</span>
+      <button type="button" class="switch" id="napSwitch" role="switch" aria-checked="false" aria-label="Utiliser le NAP du calculateur 24 h" onclick="napToggle()"><i></i></button>
+      <span id="swR">Calculateur NAP (24 h)</span>
+    </div>
+    <div class="nap-block" id="napManual">
+      <div class="ce-slider-row">
+        <input type="range" id="ce-sl-nap" min="1" max="2.5" step="0.01" value="1.60" oninput="ceSync('nap',this.value)">
+        <input type="number" id="ce-in-nap" min="1.00" max="2.50" step="0.01" value="1.60" oninput="ceSync('nap',this.value)">
+      </div>
+      <div class="ce-nap-presets">
+        <button class="ce-nap-btn" onclick="ceSetNap(1.4,this)">1,40 — Sédentaire</button>
+        <button class="ce-nap-btn" onclick="ceSetNap(1.5,this)">1,50 — Peu actif</button>
+        <button class="ce-nap-btn" onclick="ceSetNap(1.63,this)">1,63 — Moyen</button>
+        <button class="ce-nap-btn" onclick="ceSetNap(1.7,this)">1,70 — Actif</button>
+      </div>
+    </div>
+    <div class="nap-used">NAP utilisé : <b id="napUsedVal">1,60</b> <span id="napUsedSrc"></span></div>
+  </div>
+  <div class="ce-right">
+    <div class="ce-section-label">IMC</div>
+    <div class="ce-res-card">
+      <div class="ce-imc-top">
+        <div>
+          <div class="ce-res-lbl">Indice de masse corporelle</div>
+          <div class="ce-imc-val"><span id="ce-imc-val">—</span><span class="ce-imc-unit"> kg/m²</span></div>
+          <div id="ce-imc-cat" class="ce-imc-cat">—</div>
+        </div>
+        <div style="text-align:right">
+          <div class="ce-res-lbl">Poids idéal</div>
+          <div class="ce-pi-val" id="ce-pi-val">—</div>
+          <div class="ce-res-lbl" style="margin-top:2px">IMC cible 18,5 – 25</div>
+        </div>
+      </div>
+      <div class="ce-gauge-wrap">
+        <div class="ce-gauge-track" id="ce-gauge-track"><div class="ce-gauge-needle" id="ce-needle" style="left:0%"></div></div>
+        <div class="ce-gauge-labels" id="ce-gauge-labels"></div>
+      </div>
+    </div>
+    <div class="ce-section-label" style="margin-top:16px">Métabolisme de base</div>
+    <div class="ce-res-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <div class="ce-res-lbl">Avant NAP</div>
+          <div class="ce-mb-val" id="ce-mb-kj">— kJ/j</div>
+          <div class="ce-res-lbl" id="ce-mb-kcal" style="margin-top:3px">— kcal/j</div>
+        </div>
+        <div style="text-align:right">
+          <div class="ce-res-lbl">Formule</div>
+          <div class="ce-formula-short" id="ce-formula-short"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ce-section-label" style="margin-top:16px">Besoins énergétiques <span class="ce-eq">= MB × NAP</span></div>
+    <div class="ce-be-grid">
+      <div class="ce-be-card"><div class="ce-be-unit">kJ / jour</div><div class="ce-be-val" id="ce-res-kj">—</div></div>
+      <div class="ce-be-card"><div class="ce-be-unit">kcal / jour</div><div class="ce-be-val" id="ce-res-kcal">—</div></div>
+    </div>
+    <div class="ce-hint" id="ce-formula-hint"></div>
+  </div>
+</div>
+</section>
+<section class="sect nap-sec" id="napSec">
+  <div class="sec-head"><h2>Calculateur NAP</h2><span class="status off" id="napStatus">Inactif</span></div>
+  <p class="sub">Niveau d'activité physique sur 24 h : ajustez les heures par curseur ou manuellement. Activez-le avec le bouton « Calculateur NAP (24 h) » ci-dessus (ou en cliquant ici) pour que ce NAP serve au calcul des besoins.</p>
+  <div class="result-card">
+    <div>
+      <div class="result-label">NAP calculé</div>
+      <div class="result-nap" id="napResult">—</div>
+      <div class="result-desc" id="napDesc"></div>
+    </div>
+    <div>
+      <div class="total-line">Total : <span id="totalHours">0</span> / 24h</div>
+      <div class="warn" id="warnMsg"></div>
+    </div>
+  </div>
+  <table class="nap-table" id="napTable"></table>
+</section>
+</div>
+<script>
+(function(){
+
+var GMIN=16, GMAX=40;
+var IMC_COLORS=['#5b87a6','#6fa24f','#b3a23a','#c47a2c','#c0504d'];
+var IMC_TXT=['#2f5f7a','#35682a','#6b6a1e','#8f4a12','#9a3028'];
+var IMC_LABELS=['Maigreur','Normal','Surpoids','Obésité modérée','Obésité sévère'];
+var IMC_BGS   =['#e4eef3','#e5f0df','#f3f0d3','#f8e5d0','#f6dad8'];
+var IMC_BREAKS=[18.5,25,30,35];
+
+var ceFormula='black', ceSex='H';
+var ceVals={poids:70,taille:170,age:30,nap:1.60};
+window.napSource='manual';window.napCalc=null;
+
+window.ceSetFormula = function(f,el){
+  ceFormula=f;
+  document.querySelectorAll('.ce-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ceCalc();
+}
+window.ceSetSex = function(s,el){
+  ceSex=s;
+  document.querySelectorAll('.ce-sex-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  ceCalc();
+}
+window.ceSync = function(key,val){
+  var v=parseFloat(val);
+  if(isNaN(v)) return;
+  ceVals[key]=v;
+  var sl=document.getElementById('ce-sl-'+key);
+  var inp=document.getElementById('ce-in-'+key);
+  if(sl) sl.value=v;
+  if(inp){
+    if(key==='poids') inp.value=v.toFixed(1);
+    else if(key==='nap') inp.value=v.toFixed(2);
+    else inp.value=Math.round(v);
+  }
+  if(key==='nap'){
+    document.querySelectorAll('.ce-nap-btn').forEach(b=>b.classList.remove('active'));
+    var presets=[1.4,1.5,1.63,1.7];
+    var idx=presets.findIndex(p=>Math.abs(p-v)<0.01);
+    if(idx>=0) document.querySelectorAll('.ce-nap-btn')[idx].classList.add('active');
+  }
+  ceCalc();
+}
+window.ceSetNap = function(n,el){
+  ceVals.nap=n;
+  var sl=document.getElementById('ce-sl-nap');
+  var inp=document.getElementById('ce-in-nap');
+  if(sl) sl.value=n;
+  if(inp) inp.value=n.toFixed(2);
+  document.querySelectorAll('.ce-nap-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  ceCalc();
+}
+function fmt(n){return Math.round(n).toLocaleString('fr-FR');}
+
+window.ceBuildGauge = function(){
+  var pts=[GMIN].concat(IMC_BREAKS).concat([GMAX]);
+  var stops=[];
+  for(var i=0;i<IMC_COLORS.length;i++){
+    var a=(pts[i]-GMIN)/(GMAX-GMIN)*100, b=(pts[i+1]-GMIN)/(GMAX-GMIN)*100;
+    stops.push(IMC_COLORS[i]+' '+a.toFixed(2)+'%', IMC_COLORS[i]+' '+b.toFixed(2)+'%');
+  }
+  var tr=document.getElementById('ce-gauge-track');
+  if(tr) tr.style.background='linear-gradient(to right,'+stops.join(',')+')';
+  var lbls=document.getElementById('ce-gauge-labels');
+  if(lbls){
+    var html='';
+    [GMIN,18.5,25,30,35,GMAX].forEach(function(v){
+      var p=(v-GMIN)/(GMAX-GMIN)*100;
+      var t=v===Math.floor(v)?String(v):String(v).replace('.',',');
+      html+='<span class="ce-gauge-lbl" style="left:'+p+'%">'+t+'</span>';
+    });
+    lbls.innerHTML=html;
+  }
+}
+
+window.ceCalc = function(){
+  var P=ceVals.poids, T=ceVals.taille, A=ceVals.age;
+  var N=(window.napSource==='calc')?window.napCalc:ceVals.nap;
+
+  // ── IMC ────────────────────────────────────────────────
+  var Tm=T/100;
+  var imc=P/(Tm*Tm);
+  var imcR=Math.round(imc*10)/10;
+  var zi=imc<18.5?0:imc<25?1:imc<30?2:imc<35?3:4;
+  var imcValEl=document.getElementById('ce-imc-val');
+  var imcCatEl=document.getElementById('ce-imc-cat');
+  var needleEl=document.getElementById('ce-needle');
+  var piEl=document.getElementById('ce-pi-val');
+  if(imcValEl){ imcValEl.textContent=imcR.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1}); imcValEl.style.color=IMC_TXT[zi]; }
+  if(imcCatEl){ imcCatEl.textContent=IMC_LABELS[zi]; imcCatEl.style.background=IMC_BGS[zi]; imcCatEl.style.color=IMC_TXT[zi]; }
+  if(needleEl){ var pct=Math.min(100,Math.max(0,(imc-GMIN)/(GMAX-GMIN)*100)); needleEl.style.left=pct+'%'; }
+  if(piEl){
+    var piMin=(18.5*Tm*Tm).toFixed(1).replace('.',',');
+    var piMax=(25*Tm*Tm).toFixed(1).replace('.',',');
+    piEl.textContent=piMin+' – '+piMax+' kg';
+  }
+
+  // ── MB ─────────────────────────────────────────────────
+  var mb_kcal=0, shortHint='', hint='';
+  if(ceFormula==='black'){
+    var coeff=ceSex==='H'?1.083:0.963;
+    var mb_mj=coeff*Math.pow(P,0.48)*Math.pow(Tm,0.50)*Math.pow(A,-0.13);
+    mb_kcal=mb_mj*1000/4.184;
+    shortHint='Black & al. ('+(ceSex==='H'?'Homme':'Femme')+')';
+    hint='Black & al. : MB = '+(ceSex==='H'?'1,083':'0,963')+' × P⁰·⁴⁸ × T(m)⁰·⁵⁰ × A⁻⁰·¹³  [MJ/j]';
+  } else {
+    if(ceSex==='H'){ mb_kcal=66.5+(13.75*P)+(5.003*T)-(6.775*A); hint='Harris & Benedict (H) : MB = 66,5 + 13,75P + 5,003T − 6,775A  [kcal/j]'; }
+    else { mb_kcal=655.1+(9.563*P)+(1.85*T)-(4.676*A); hint='Harris & Benedict (F) : MB = 655,1 + 9,563P + 1,85T − 4,676A  [kcal/j]'; }
+    shortHint='Harris & Benedict ('+(ceSex==='H'?'Homme':'Femme')+')';
+  }
+  var mb_kj=mb_kcal*4.184;
+  var be_kcal=(N==null)?null:mb_kcal*N, be_kj=(N==null)?null:be_kcal*4.184;
+
+  var mbKjEl=document.getElementById('ce-mb-kj');
+  var mbKcalEl=document.getElementById('ce-mb-kcal');
+  var fshEl=document.getElementById('ce-formula-short');
+  var resKjEl=document.getElementById('ce-res-kj');
+  var resKcalEl=document.getElementById('ce-res-kcal');
+  var hintEl=document.getElementById('ce-formula-hint');
+  if(mbKjEl) mbKjEl.textContent=fmt(mb_kj)+' kJ/j';
+  if(mbKcalEl) mbKcalEl.textContent=fmt(mb_kcal)+' kcal/j';
+  if(fshEl) fshEl.textContent=shortHint;
+  if(resKjEl) resKjEl.textContent=(N==null)?'—':fmt(be_kj);
+  if(resKcalEl) resKcalEl.textContent=(N==null)?'—':fmt(be_kcal);
+  if(hintEl) hintEl.textContent=hint+'  →  BE = MB × NAP';
+  var uv=document.getElementById('napUsedVal'),us=document.getElementById('napUsedSrc');
+  if(uv) uv.textContent=(N==null)?'—':N.toFixed(2).replace('.',',');
+  if(us) us.textContent=(window.napSource==='calc')?(N==null?'calculateur NAP : les 24 h doivent être complètes':'issu du calculateur NAP (24 h)'):'réglé avec le curseur';
+}
+
+window.napSet=function(src){
+  window.napSource=src;var calc=(src==='calc');
+  var sw=document.getElementById('napSwitch');if(sw)sw.setAttribute('aria-checked',calc?'true':'false');
+  var m=document.getElementById('napManual'),c=document.getElementById('napSec');
+  if(m)m.classList.toggle('nap-off',calc);if(c)c.classList.toggle('nap-off',!calc);
+  var l=document.getElementById('swL'),r=document.getElementById('swR');
+  if(l)l.classList.toggle('act',!calc);if(r)r.classList.toggle('act',calc);
+  var st=document.getElementById('napStatus');
+  if(st){st.textContent=calc?'Actif : alimente le calcul des besoins':'Inactif';st.className='status '+(calc?'on':'off');}
+  ceCalc();
+};
+window.napToggle=function(){napSet(window.napSource==='calc'?'manual':'calc')};
+document.getElementById('napManual').addEventListener('click',function(){if(window.napSource==='calc')napSet('manual')});
+document.getElementById('napSec').addEventListener('click',function(){if(window.napSource==='manual')napSet('calc')});
+ceBuildGauge();
+ceCalc();
+napSet('manual');
+
+})();
+
+(function(){
+
+const cats = [
+  { id:"A", nap:1,   bg:"#e4eef3", fg:"#2f5f7a", label:"Sommeil et sieste, repos allongé" },
+  { id:"B", nap:1.5, bg:"#e5f0df", fg:"#35682a", label:"Repos assis — TV, ordi, lecture, repas, transports" },
+  { id:"C", nap:2.2, bg:"#f3f0d3", fg:"#6b6a1e", label:"Debout — toilette, cuisine, ménage, achats, conduite" },
+  { id:"D", nap:3,   bg:"#f8ecd2", fg:"#8a5a0e", label:"Marche légère, jardinage léger, yoga, gymnastique" },
+  { id:"E", nap:3.5, bg:"#f8e0cc", fg:"#8f4a12", label:"Marche soutenue, jardinage intensif, maçonnerie, plâtrerie, réparation auto" },
+  { id:"F", nap:5,   bg:"#f6d9d6", fg:"#9a3028", label:"Sport ou travail intense — terrassement, travaux forestiers…" },
+];
+
+const hours = [8, 0, 0, 0, 0, 0];
+
+function roundQ(v){ return Math.round(v * 4) / 4; }
+
+function toHHMM(h){
+  const hh = Math.floor(h);
+  const mm = Math.round((h - hh) * 60);
+  return hh + ':' + String(mm).padStart(2,'0');
+}
+
+function fromText(s){
+  s = s.trim().replace(',','.');
+  const v = s.includes(':')
+    ? (parseInt(s.split(':')[0])||0) + (parseInt(s.split(':')[1])||0)/60
+    : parseFloat(s);
+  return isNaN(v) ? 0 : roundQ(Math.max(0, v));
+}
+
+function totalExcept(i){
+  return hours.reduce((s,v,j) => j===i ? s : s+v, 0);
+}
+
+function buildTable(){
+  const tb = document.getElementById('napTable');
+  if(!tb) return;
+  tb.innerHTML = '';
+  cats.forEach((cat, i) => {
+    const tr = document.createElement('tr');
+    tr.className = 'nap-row';
+    tr.innerHTML = `
+      <td class="col-badge">
+        <div class="badge" style="background:${cat.bg};color:${cat.fg}">${cat.id}</div>
+      </td>
+      <td class="col-info">
+        <div class="nap-val">NAP ${cat.nap}</div>
+        <div class="nap-label">${cat.label}</div>
+      </td>
+      <td class="col-slider">
+        <input type="range" min="0" max="24" step="0.25" value="${hours[i]}" data-i="${i}">
+      </td>
+      <td class="col-input">
+        <input type="text" inputmode="decimal" value="${toHHMM(hours[i])}" data-i="${i}" placeholder="0:00"
+          class="nap-t">
+        <span class="unit">h</span>
+      </td>
+    `;
+    tb.appendChild(tr);
+  });
+
+  // Sliders — max=24 always, clamp value if total would exceed 24
+  tb.querySelectorAll('input[type=range]').forEach(el => {
+    el.addEventListener('input', e => {
+      const i = +e.target.dataset.i;
+      const maxAllowed = roundQ(Math.max(0, 24 - totalExcept(i)));
+      hours[i] = roundQ(Math.min(+e.target.value, maxAllowed));
+      // Restore slider to clamped value without touching other sliders
+      e.target.value = hours[i];
+      const txt = tb.querySelector(`input[type=text][data-i="${i}"]`);
+      if(txt) txt.value = toHHMM(hours[i]);
+      compute();
+    });
+  });
+
+  // Text inputs
+  tb.querySelectorAll('input[type=text]').forEach(el => {
+    el.addEventListener('change', e => {
+      const i = +e.target.dataset.i;
+      const maxAllowed = roundQ(Math.max(0, 24 - totalExcept(i)));
+      hours[i] = Math.min(fromText(e.target.value), maxAllowed);
+      e.target.value = toHHMM(hours[i]);
+      const rng = tb.querySelector(`input[type=range][data-i="${i}"]`);
+      if(rng) rng.value = hours[i];
+      compute();
+    });
+    el.addEventListener('focus', e => e.target.select());
+  });
+
+  compute();
+}
+
+function compute(){
+  const total = hours.reduce((s,v) => s+v, 0);
+  document.getElementById('totalHours').textContent = toHHMM(total);
+  const diff = +(total - 24).toFixed(3);
+  const warn = document.getElementById('warnMsg');
+  if(Math.abs(diff) > 0.01){
+    warn.textContent = diff < 0 ? `Il manque ${toHHMM(Math.abs(diff))}` : `Dépassement de ${toHHMM(diff)}`;
+  } else { warn.textContent = ''; }
+
+  if(total < 0.01){
+    document.getElementById('napResult').textContent='—';
+    document.getElementById('napDesc').textContent='';
+    window.napCalc=null;if(window.ceCalc)window.ceCalc();
+    return;
+  }
+  const nap = hours.reduce((s,v,i) => s + v*cats[i].nap, 0) / total;
+  document.getElementById('napResult').textContent = nap.toFixed(2);
+  const descs = [[1.4,'Sédentaire extrême'],[1.7,'Sédentaire'],[2.0,'Légèrement actif'],[2.4,'Modérément actif'],[3.0,'Actif'],[Infinity,'Très actif']];
+  document.getElementById('napDesc').textContent = descs.find(([t]) => nap < t)[1];
+  window.napCalc = (Math.abs(diff) <= 0.01) ? nap : null;if(window.ceCalc)window.ceCalc();
+}
+
+buildTable();
+
+})();
+</script>
+<script>try{parent.postMessage('adc-outils-ok','*')}catch(e){}</script>
+<script>/* ADC Lab : mémoire de défilement (v0.15) */(function(){try{if(parent===window)return;var t=0;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(function(){parent.postMessage({adcScrollY:window.scrollY||document.documentElement.scrollTop||0},"*")},120)},{passive:true});addEventListener("message",function(e){var d=e.data;if(!d||typeof d.adcScrollTo!=="number")return;var y=d.adcScrollTo,n=0,iv=setInterval(function(){scrollTo(0,y);if(++n>15||(n>2&&Math.abs((window.scrollY||0)-y)<3))clearInterval(iv)},150)})}catch(e){}})();</script>
+</body>
+</html>

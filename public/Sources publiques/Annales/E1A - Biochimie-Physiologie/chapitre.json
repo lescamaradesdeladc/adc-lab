@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "titre": "E1A – Biochimie-Physiologie",
+  "annees": [
+    {
+      "annee": 2025,
+      "exercices": [
+        {
+          "titre": "Le jeûne ou régime intermittent",
+          "fichier_sujet": "2025 - Le jeûne ou régime intermittent - Sujet.pdf"
+        }
+      ]
+    },
+    {
+      "annee": 2023,
+      "exercices": [
+        {
+          "titre": "Le gluten",
+          "fichier_sujet": "2023 - Le gluten - Sujet.pdf"
+        }
+      ]
+    }
+  ]
+}

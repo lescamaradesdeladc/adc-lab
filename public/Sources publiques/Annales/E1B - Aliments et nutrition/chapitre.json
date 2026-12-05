@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "titre": "E1B – Aliments et nutrition",
+  "annees": [
+    {
+      "annee": 2025,
+      "exercices": [
+        {
+          "titre": "Le petit déjeuner",
+          "fichier_sujet": "2025 - Le petit déjeuner - Sujet.pdf"
+        }
+      ]
+    },
+    {
+      "annee": 2023,
+      "exercices": [
+        {
+          "titre": "Les apports hydriques",
+          "fichier_sujet": "2023 - Les apports hydriques - Sujet.pdf"
+        }
+      ]
+    }
+  ]
+}

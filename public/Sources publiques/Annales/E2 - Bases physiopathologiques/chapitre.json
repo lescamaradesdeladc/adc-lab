@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "titre": "E2 – Bases physiopathologiques de la diététique",
+  "annees": [
+    {
+      "annee": 2025,
+      "exercices": [
+        {
+          "titre": "Découverte d'une maladie de Crohn",
+          "fichier_sujet": "2025 - Découverte d'une maladie de Crohn - Sujet.pdf"
+        }
+      ]
+    },
+    {
+      "annee": 2023,
+      "exercices": [
+        {
+          "titre": "Le diabète gestationnel",
+          "fichier_sujet": "2023 - Le diabète gestationnel - Sujet.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "titre": "E5A – Étude de cas",
+  "annees": [
+    {
+      "annee": 2025,
+      "exercices": [
+        {
+          "titre": "Alimentation durable",
+          "fichier_sujet": "2025 - Alimentation durable - Sujet.pdf"
+        }
+      ]
+    },
+    {
+      "annee": 2023,
+      "exercices": [
+        {
+          "titre": "Le jardin d'Henriette",
+          "fichier_sujet": "2023 - Le jardin d'Henriette - Sujet.pdf"
+        }
+      ]
+    }
+  ]
+}
