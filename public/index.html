@@ -555,7 +555,7 @@ async function readChapter(sn,cn,dir){
     if(h.kind==='file'){
       names.add(n);
       if(n==='chapitre.json'){try{const f=await h.getFile();c.mtime=f.lastModified;c.data=JSON.parse(await f.text())}catch(e){}}
-      else if(!/^(cours|cours-corrige)\.html$|^(brouillon|consignes_extraction)\.md$/.test(n)&&!n.startsWith('.'))c.files.push({name:n,handle:h});
+      else if(!/^(cours|cours-corrige)\.html$/.test(n)&&!n.startsWith('.'))c.files.push({name:n,handle:h});
     }else if(n==='fichiers'){
       for await(const [fn,fh] of h.entries())if(fh.kind==='file'&&!fn.startsWith('.'))c.files.push({name:nfc(fn),handle:fh});
     }
@@ -681,7 +681,6 @@ function renderChapter(){
   const ann=isAnn(c),yrs=ann?anneesOf(c):[];
   if(ann){if(!/^y\d+$/.test(TAB)||!yrs.some(y=>'y'+y.annee===TAB))TAB=yrs.length?'y'+yrs[0].annee:'y0'}
   else if(/^y\d+$/.test(TAB))TAB='cours';
-  if(TAB==='brouillon')TAB='cours';
   if(TAB==='competences'&&!moduleOf(c))TAB='cours';
   const nEx=(d.exercices||[]).length,nF=autresFichiers(c).length+resFor(c).length;
   $('#main').innerHTML=`<div class="wrap">
@@ -2032,7 +2031,7 @@ async function compter(t,id){
   }catch(e){}
 }
 const VERIF={ref:null,tente:false,res:null,msg:'',busy:false,ouvert:false,lance:false};
-const IGNORE_VERIF=p=>{const s=p.split('/');return s.length<3||s.some(x=>/^[_.]/.test(x))||/^(chapitre\.json|consignes_extraction\.md|brouillon\.md)$/i.test(s[s.length-1])};
+const IGNORE_VERIF=p=>{const s=p.split('/');return s.length<3||s.some(x=>/^[_.]/.test(x))||/^chapitre\.json$/i.test(s[s.length-1])};
 async function empreintesLocales(prog){
   const cache=(await kvGet('hcache'))||{};
   walkDir.illis=[];VERIF.illis=[];
@@ -2229,7 +2228,7 @@ const TXT_INTEGRATION=`INTÉGRATION DES FICHIERS DANS LE DOSSIER SOURCES (ADC La
 2. Copie son contenu (les dossiers de matières) à la racine de ton dossier source, en conservant l'arborescence.
 3. Si un fichier du même chemin existe déjà chez toi, compare-le d'abord si tu le souhaites, puis remplace-le : avant de le remplacer, garde-en une copie dans le dossier _archives du chapitre concerné.
 4. Si l'archive contient un chapitre.json et que tu as déjà le tien : ne le remplace pas ; ajoute seulement, dans le tien, les exercices (rubrique « exercices ») qui lui manquent. Si tu n'as pas ce chapitre, copie-le tel quel.
-5. Dans ADC Lab : « Actualiser la liste », puis « À propos > Vérification > Vérifier mes cours ». Les fichiers intégrés doivent apparaître comme conformes (ou, pour des fichiers nouveaux, comme « en plus »).`;
+5. Dans ADC Lab : ⚙ Paramètres › Mes cours › « Vérifier mes cours ». Les fichiers intégrés doivent apparaître comme conformes (ou, pour des fichiers nouveaux, comme « en plus »).`;
 function demandeMaj(r){
   const f=VERIF.ref.fichiers;
   const l=[...parCat(r,'abs').map(p=>[p,'manquant']),...parCat(r,'anc').map(p=>[p,'obsolète'])].sort((a,b)=>natural(a[0],b[0]));
@@ -2243,7 +2242,7 @@ INSTRUCTIONS POUR L'IA (ou la personne) QUI PRÉPARE L'ARCHIVE
 1. Dans ton dossier source, trouve chacun des fichiers de la liste (chemin relatif à Sources).
 2. Pour chaque fichier, calcule l'empreinte : SHA-1 du fichier entier, puis garde les 12 premiers caractères hexadécimaux. N'ajoute à l'archive que les fichiers dont l'empreinte est identique à « empreinte attendue ». Si l'empreinte diffère ou si le fichier est introuvable, ne l'ajoute pas et signale-le dans ton compte rendu.
 3. Crée l'archive maj-ADC-${jour()}.zip en conservant l'arborescence relative (Matière/Chapitre/…), sans le dossier source lui-même.
-4. Si un chapitre de la liste est entièrement manquant, ou si des fichiers « Exercice … » sont demandés, ajoute aussi le chapitre.json de ce chapitre (copie, sans la clé « brouillon »).
+4. Si un chapitre de la liste est entièrement manquant, ou si des fichiers « Exercice … » sont demandés, ajoute aussi le chapitre.json de ce chapitre (copie).
 5. Ajoute à la racine de l'archive un fichier INTEGRATION.txt contenant exactement le texte « TEXTE DE INTEGRATION.txt » ci-dessous.
 6. Ne modifie, ne déplace et ne supprime rien dans ton dossier source. Termine par un court compte rendu : fichiers ajoutés, fichiers introuvables ou d'empreinte différente.
 
@@ -2279,7 +2278,7 @@ async function archiveEnvoi(sel){
     if(!chapsRef.has(id)||/\/fichiers\/Exercice/i.test(p))chapsJson.add(id);
   }
   for(const id of chapsJson){
-    try{const j=JSON.parse(await(await fichierDe(id+'/chapitre.json')).text());delete j.brouillon;
+    try{const j=JSON.parse(await(await fichierDe(id+'/chapitre.json')).text());
       entrees.push({nom:id+'/chapitre.json',data:new TextEncoder().encode(JSON.stringify(j,null,2))});
       lignes.push(id+'/chapitre.json ; fiche du chapitre (sans les notes de travail) ; ')}catch(e){}
   }
@@ -2304,7 +2303,7 @@ async function paneManifeste(host){
     const n=k=>parCat(r,k).length;
     hd=`<div class="prev">Vérifié le ${fmtD(r.quand)} · référence du ${fmtD(r.date)}</div><div style="margin-top:6px">${CATS.map(ct=>`<b>${n(ct.k)}</b> ${ct.t.toLowerCase()}`).join(' · ')}</div>`;
     hr+=`<div class="bar" style="margin-top:8px"><button class="btn" id="vRap" title="Télécharge la liste complète des fichiers non conformes, avec leur chemin.">Télécharger le rapport (.txt)</button></div>
-      <div class="prev" style="margin-top:6px">Ne sont pas comparés : <code>chapitre.json</code>, <code>brouillon.md</code>, <code>consignes_extraction.md</code> et les dossiers dont le nom commence par <code>_</code> ou <code>.</code>.</div>`;
+      <div class="prev" style="margin-top:6px">Ne sont pas comparés : <code>chapitre.json</code> et les dossiers dont le nom commence par <code>_</code> ou <code>.</code>.</div>`;
     if(r.illis&&r.illis.length)hr+=`<div class="card" style="border-left:4px solid #d98a00"><b>${r.illis.length} élément(s) n'ont pas pu être lus et n'ont pas été comparés.</b><div class="prev">Le plus souvent, le fichier est en cours de synchronisation (OneDrive, Google Drive…) ou a été déplacé pendant l'analyse. Attendez la fin de la synchronisation, puis relancez la vérification.</div><ul class="chem">${r.illis.slice(0,30).map(x=>`<li><code>${esc((ROOT?ROOT.name:'Sources')+'\\'+x.replace(/\//g,'\\'))}</code></li>`).join('')}</ul>${r.illis.length>30?'<div class="prev">… liste complète dans le rapport téléchargeable.</div>':''}</div>`;
     const nM=parCat(r,'abs').length+parCat(r,'anc').length,exp=[...parCat(r,'plus'),...parCat(r,'diff')].sort(natural);
     hr+=`<div class="card"><h3>Compléter ou transmettre des fichiers</h3>
@@ -2589,6 +2588,7 @@ function tutoComp(depuis,force){
 /* ---------- À propos ---------- */
 const VERSIONS=[
  {v:'1.0.0-dev',date:'04/12/2026',nom:'Préparation de la 1.0',items:[
+  'Fichier source de référence : possibilité de joindre le dossier Claude AI (méthodes de mise en forme et de correction pour les éditeurs), rangé sous le nom « _Claude AI » et ignoré par ADC Lab. Le logiciel ne contient plus aucun élément lié à l\'extraction des cours.',
   'Installation ou choix du fichier source : la vérification des cours se lance automatiquement à la fin et son résultat s\'affiche ; plus de demande de vérification manuelle ensuite.',
   'Éditeur : « Créer un fichier source de référence » et « Créer un fichier source hors référence » produisent chacun un seul fichier compressé (archive ZIP) à enregistrer ; l\'outil de comparaison (fusion) accepte un dossier source ou un fichier source.',
   'Cours : les boutons « Version corrigée » et « Original » sont toujours affichés ; celui d\'une version qui n\'existe pas pour le chapitre est grisé.',
@@ -3197,17 +3197,32 @@ async function tailleDe(fh){try{const n=(await fh.getFile()).size;return n<1e6?M
 function creerDossierReference(){
   if(!ROOT||!privOK()){besoinSync();return}
   if(!window.showSaveFilePicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
-  boite('Créer un fichier source de référence',`<p>ADC Lab va copier <b>tout le contenu</b> de votre dossier source « ${esc(ROOT.name)} » dans <b>un seul fichier compressé</b> (une archive au format ZIP) : le <b>fichier source de référence</b>. Les dossiers <code>_archives</code>, <code>_Données personnelles - ne pas partager</code> et <code>_manifestes</code> (et tout dossier commençant par « _ » ou « . »), ainsi que les fichiers <code>brouillon.md</code> et <code>consignes_extraction.md</code>, n'y sont pas mis. Votre dossier source n'est pas modifié.</p><p class="prev">Vous allez choisir où enregistrer le fichier.</p>`,
-   [{t:'Annuler'},{t:'Choisir l\'emplacement et créer',pri:true,fn:async()=>{
+  boite('Créer un fichier source de référence',`<p>ADC Lab va copier <b>tout le contenu</b> de votre dossier source « ${esc(ROOT.name)} » dans <b>un seul fichier compressé</b> (une archive au format ZIP) : le <b>fichier source de référence</b>. Les dossiers <code>_archives</code>, <code>_Données personnelles - ne pas partager</code> et <code>_manifestes</code> (et tout dossier commençant par « _ » ou « . ») n'y sont pas mis. Votre dossier source n'est pas modifié.</p><label class="chk" style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="rfCa" checked style="width:auto;margin-top:3px"><span>Joindre le dossier <b>Claude AI</b> (méthodes de mise en forme et de correction pour les éditeurs)<br><small style="color:#5d747a;font-weight:400">Vous choisirez ce dossier juste avant l'emplacement du fichier. Il est rangé dans le fichier sous le nom <code>_Claude AI</code> et ADC Lab l'ignore.</small></span></label>
+   <p class="prev">Vous allez choisir où enregistrer le fichier.</p>`,
+   [{t:'Annuler'},{t:'Choisir l\'emplacement et créer',pri:true,fn:async d=>{
+     let ca=null;
+     if(d.querySelector('#rfCa').checked){ca=await choisirClaudeAI();if(ca===false)return false}
      const fh=await demanderFichier('Sources de référence');if(!fh)return false;
-     setTimeout(()=>jobReference(fh),0)}}]);
+     setTimeout(()=>jobReference(fh,ca),0)}}]);
 }
-async function jobReference(fh){
+async function choisirClaudeAI(){
+  try{const h=await window.showDirectoryPicker({id:'adc-claude-ai',startIn:'documents'});return h}
+  catch(e){if(e.name!=='AbortError')alert('Impossible : '+e.message);return false}
+}
+/* Dossier Claude AI : seulement les .md des dossiers « Mise en forme » et « Correction pédagogique » et le LISEZ-MOI de la racine */
+async function listeClaudeAI(dir,pre,out,racine){
+  for await(const [n,h] of dir.entries()){
+    if(/^[_.]/.test(n))continue;
+    if(h.kind==='directory'){if(racine&&!['Mise en forme','Correction pédagogique'].includes(n))continue;await listeClaudeAI(h,pre+n+'/',out,false)}
+    else if(/\.md$/i.test(n))out.push({p:pre+n,h});
+  }
+}
+async function jobReference(fh,ca){
   const pg=progres('Création du fichier source de référence');
   try{
     pg.set('Lecture du dossier source…',0);const liste=[];await listeCopie(ROOT,'',liste);
-    for(let i=liste.length-1;i>=0;i--)if(/^(brouillon\.md|consignes_extraction\.md)$/i.test(liste[i].p.split('/').pop()))liste.splice(i,1);
-    const r=await creerFichierSource(fh,liste,n=>'FICHIER SOURCE DE RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nContient '+n+' fichiers. Ne contient ni _archives, ni données personnelles, ni _manifestes, ni brouillon.md, ni consignes_extraction.md.\r\n',(i,n)=>pg.set('Compression : '+i+' / '+n+' fichiers',i/n));
+    if(ca){pg.set('Lecture du dossier Claude AI…',0);const extra=[];await listeClaudeAI(ca,'_Claude AI/',extra,true);liste.push(...extra)}
+    const r=await creerFichierSource(fh,liste,n=>'FICHIER SOURCE DE RÉFÉRENCE - ADC Lab\r\n\r\nCréé le '+fmtD(Date.now())+' à partir du dossier « '+ROOT.name+' ».\r\nContient '+n+' fichiers. Ne contient ni _archives, ni données personnelles, ni _manifestes.\r\n'+(ca?'Le dossier _Claude AI contient les méthodes de mise en forme et de correction pour les éditeurs : ADC Lab l\'ignore.\r\n':''),(i,n)=>pg.set('Compression : '+i+' / '+n+' fichiers',i/n));
     jlog('Fichier source de référence créé : « '+fh.name+' » ('+r.ok.length+' fichiers)');
     pg.fin(`<p>✓ Fichier « ${esc(fh.name)} » créé (${await tailleDe(fh)}) : ${r.ok.length} fichier(s) dedans.</p><p class="prev">À partager en privé. Pour l'utiliser : « Installer depuis le fichier source » (premier lancement) ou « Comparer avec un autre dossier ou fichier source ».</p>${r.echecs.length?'<p style="color:var(--r)"><b>'+r.echecs.length+' échec(s) :</b></p>'+rapportListe(r.echecs):''}`);
   }catch(e){diagLog('dossier','création du fichier de référence : '+diagErr(e));pg.fin('<p style="color:var(--r)">Échec : '+esc(e.message)+'</p>')}
@@ -3217,7 +3232,7 @@ function creerDossierHorsRef(){
   if(!window.showSaveFilePicker){alert(MOBILE?MSG_RES:'Cette fonction n\'est disponible que sur ordinateur, avec Chrome ou Edge.');return}
   boite('Créer un fichier source « hors référence »',`<p>ADC Lab compare votre dossier source « ${esc(ROOT.name)} » à la <b>référence du site</b> et range, dans <b>un seul fichier compressé</b> (archive au format ZIP), <b>uniquement les fichiers que la référence ne connaît pas</b> (même rangement, mêmes noms). Vous pouvez ensuite envoyer ce fichier à la personne qui gère la référence, pour qu'elle le complète. Votre dossier source n'est pas modifié.</p>
    <label class="chk" style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="hrMod" checked style="width:auto;margin-top:3px"><span>Inclure aussi les fichiers <b>modifiés</b> (même nom que dans la référence, contenu différent)<br><small style="color:#5d747a;font-weight:400">Recommandé : utile si vous avez corrigé un cours ; les versions simplement obsolètes ne sont jamais incluses.</small></span></label>
-   <p class="prev">La fiche <code>chapitre.json</code> de chaque chapitre concerné est jointe (l'outil de comparaison s'en sert pour compléter la fiche de la référence) ; <code>brouillon.md</code> et <code>consignes_extraction.md</code> ne sont pas envoyés. Vous allez choisir où enregistrer le fichier.</p>`,
+   <p class="prev">La fiche <code>chapitre.json</code> de chaque chapitre concerné est jointe (l'outil de comparaison s'en sert pour compléter la fiche de la référence). Vous allez choisir où enregistrer le fichier.</p>`,
    [{t:'Annuler'},{t:'Choisir l\'emplacement et créer',pri:true,fn:async d=>{
      const mod=d.querySelector('#hrMod').checked;
      const fh=await demanderFichier('Sources hors référence');if(!fh)return false;
@@ -3231,7 +3246,7 @@ async function jobHorsRef(fh,mod){
     if(!VERIF.ref){try{await fh.remove()}catch(e){}pg.fin('<p style="color:var(--r)">La référence du site est introuvable (connexion nécessaire, ou importez-la dans « Outil de vérification »). Rien n\'a été créé.</p>');return}
     const ref=VERIF.ref.fichiers;
     pg.set('Lecture du dossier source…',0);const tous=[];await listeCopie(ROOT,'',tous);
-    const FICHE=/^(chapitre\.json|consignes_extraction\.md|brouillon\.md)$/i;
+    const FICHE=/^chapitre\.json$/i;
     let cand=tous.filter(it=>!FICHE.test(it.p.split('/').pop())&&!Object.prototype.hasOwnProperty.call(ref,it.p));
     let nMod=0;
     if(mod){
@@ -3312,7 +3327,6 @@ async function marche(dir,pre,out){
 }
 const catDe=p=>{const s=p.split('/'),nm=s[s.length-1];if(NORMS(s[0])==='annales')return'annales';if(NORMS(s[0])==='ressources etudiantes')return'ressources';return /^(cours|cours-corrige)\.html$/.test(nm)&&s.length===3?'cours':'exercices'};
 const estFiche=p=>/\/chapitre\.json$/.test(p)&&p.split('/').length===3;
-const IGNMERGE=p=>/\/(consignes_extraction|brouillon)\.md$/i.test(p);
 const hashFile=async h=>sha(await(await h.getFile()).arrayBuffer());
 const txtOf=async h=>await(await h.getFile()).text();
 const blocsEl=d=>[...d.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li')].filter(e=>!e.querySelector('p,li')).map(e=>({e,t:e.textContent.replace(/\s+/g,' ').trim()})).filter(b=>b.t);
@@ -3472,7 +3486,6 @@ async function fusionAnalyse(autre,prog){
   for(const [p,eh] of E){
     if(FUS.stop)return;
     if(++n%15===0){prog('Comparaison… '+n+' / '+E.size);await new Promise(r=>setTimeout(r))}
-    if(IGNMERGE(p))continue;
     const cat=catDe(p);if(!cats[cat])continue;
     const ch=cat==='ressources'?'Ressources étudiantes':chapId(p),nom=p.split('/').pop();
     if(cat!=='ressources'&&p.split('/').length<3)continue;
@@ -3507,7 +3520,7 @@ async function fusionAnalyse(autre,prog){
   }
   /* fiches de chapitre */
   for(const [p,eh] of E){
-    if(!estFiche(p)||IGNMERGE(p))continue;
+    if(!estFiche(p))continue;
     const ch=chapId(p),catF=NORMS(p.split('/')[0])==='annales'?'annales':'exercices';if(!cats[catF])continue;
     let eJ=null;try{eJ=JSON.parse(await txtOf(eh))}catch(e){continue}
     const mh=M.get(p);let mJ=null;if(mh){try{mJ=JSON.parse(await txtOf(mh))}catch(e){}}
@@ -3606,7 +3619,7 @@ async function fusionApplique(sel){
       if(f){
         J=JSON.parse(JSON.stringify(f.res));
         if(cur&&!f.nouveau){f.conf.forEach(g=>{if(g.choix==='eux'&&J.exercices&&J.exercices[g.idx])J.exercices[g.idx][g.champ]=g.val})}
-        if(cur){['statut','modifications','illustrations_retirees','illustrations_ajoutees','masque','notes','brouillon'].forEach(k=>{if(cur[k]!==undefined)J[k]=cur[k]})}
+        if(cur){['statut','modifications','illustrations_retirees','illustrations_ajoutees','masque','notes'].forEach(k=>{if(cur[k]!==undefined)J[k]=cur[k]})}
       }
       if(c){['modifications','illustrations_retirees','illustrations_ajoutees'].forEach(k=>{J[k]=c._J[k]});J.statut=(cur&&cur.statut)||c._J.statut}
       if(cur&&SET.archiver)await mettreDeCote(chap,chap,'chapitre.json',stamp);
